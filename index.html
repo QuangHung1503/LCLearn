@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCLearn - Nền tảng học tập trực tuyến</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-code logo-icon"></i>
+                <span class="logo-text">LC<span>Learn</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Trang chủ</a>
+                <a href="#courses" class="nav-link">Khóa học</a>
+                <a href="#practice" class="nav-link">Luyện tập</a>
+                <a href="#community" class="nav-link">Cộng đồng</a>
+                <a href="#ranking" class="nav-link">Bảng xếp hạng</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="btnLogin">Đăng nhập</button>
+                <button class="btn btn-primary" id="btnRegister">Đăng ký</button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge">Nền tảng học tập #1</span>
+                <h1>Học Tập Dễ Dàng & Hiệu Quả Cùng LCLearn</h1>
+                <p>Nâng cao kỹ năng của bạn qua hàng trăm khóa học tương tác, bài tập thực hành từ cơ bản đến nâng cao và cộng đồng sôi nổi.</p>
+                <div class="hero-btns">
+                    <a href="#courses" class="btn btn-primary btn-lg">Khám phá khóa học <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#practice" class="btn btn-secondary btn-lg">Luyện tập ngay</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="150000">0</h3>
+                        <p>Học viên</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="250">0</h3>
+                        <p>Khóa học</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="5000">0</h3>
+                        <p>Bài tập</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="code-card">
+                    <div class="card-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="card-title">solution.cpp</span>
+                    </div>
+                    <pre class="code-block"><code><span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">using namespace</span> std;
+
+<span class="type">int</span> <span class="function">main</span>() {
+    string goal = <span class="string">"Chinh phục Lập trình"</span>;
+    cout &lt;&lt; <span class="string">"Chào mừng đến với LCLearn! "</span>;
+    cout &lt;&lt; goal &lt;&lt; endl;
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Khóa Học Nổi Bật</h2>
+                <p>Chọn con đường học tập phù hợp với mục tiêu phát triển của bạn</p>
+            </div>
+
+            <!-- Course Filter -->
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">Tất cả</button>
+                <button class="tab-btn" data-filter="basic">Cơ bản</button>
+                <button class="tab-btn" data-filter="web">Web Dev</button>
+                <button class="tab-btn" data-filter="algo">Thuật toán</button>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Course Item 1 -->
+                <div class="course-card" data-category="basic">
+                    <div class="card-thumb">
+                        <span class="tag tag-cpp">C++</span>
+                        <img src="https://picsum.photos/400/220?random=1" alt="C++ Basic">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-clock"></i> 20 giờ</span>
+                            <span><i class="fa-solid fa-signal"></i> Cơ bản</span>
+                        </div>
+                        <h3>Lập trình C++ Cơ Bản Cho Người Mới Bắt Đầu</h3>
+                        <p>Nắm vững tư duy lập trình và cú pháp C++ cốt lõi thông qua bài tập thực hành.</p>
+                        <div class="card-footer">
+                            <div class="author">
+                                <i class="fa-solid fa-user-gear"></i> CodeLearn Team
+                            </div>
+                            <a href="#" class="btn-link">Chi tiết <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Item 2 -->
+                <div class="course-card" data-category="web">
+                    <div class="card-thumb">
+                        <span class="tag tag-js">JavaScript</span>
+                        <img src="https://picsum.photos/400/220?random=2" alt="JS Web">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-clock"></i> 35 giờ</span>
+                            <span><i class="fa-solid fa-signal"></i> Trung cấp</span>
+                        </div>
+                        <h3>Lập Trình Web Toàn Diện Với JavaScript</h3>
+                        <p>Xây dựng các ứng dụng web động tương tác cao từ HTML, CSS đến JS ES6+.</p>
+                        <div class="card-footer">
+                            <div class="author">
+                                <i class="fa-solid fa-user-gear"></i> CodeLearn Team
+                            </div>
+                            <a href="#" class="btn-link">Chi tiết <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Item 3 -->
+                <div class="course-card" data-category="algo">
+                    <div class="card-thumb">
+                        <span class="tag tag-algo">Algo</span>
+                        <img src="https://picsum.photos/400/220?random=3" alt="Algorithms">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-clock"></i> 45 giờ</span>
+                            <span><i class="fa-solid fa-signal"></i> Nâng cao</span>
+                        </div>
+                        <h3>Cấu Trúc Dữ Liệu & Giải Thuật Ứng Dụng</h3>
+                        <p>Chinh phục các bài toán thuật toán kinh điển và chuẩn bị cho phỏng vấn IT.</p>
+                        <div class="card-footer">
+                            <div class="author">
+                                <i class="fa-solid fa-user-gear"></i> CodeLearn Team
+                            </div>
+                            <a href="#" class="btn-link">Chi tiết <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Item 4 -->
+                <div class="course-card" data-category="basic">
+                    <div class="card-thumb">
+                        <span class="tag tag-python">Python</span>
+                        <img src="https://picsum.photos/400/220?random=4" alt="Python">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-clock"></i> 18 giờ</span>
+                            <span><i class="fa-solid fa-signal"></i> Cơ bản</span>
+                        </div>
+                        <h3>Lập Trình Python Nhập Môn Nhanh Nhất</h3>
+                        <p>Học Python từ con số 0, phù hợp cho Phân tích dữ liệu và Khởi đầu lập trình.</p>
+                        <div class="card-footer">
+                            <div class="author">
+                                <i class="fa-solid fa-user-gear"></i> CodeLearn Team
+                            </div>
+                            <a href="#" class="btn-link">Chi tiết <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section class="section practice-section" id="practice">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hệ Thống Luyện Tập</h2>
+                <p>Thực hành giải bài tập tự động với hơn 5.000+ thử thách lập trình</p>
+            </div>
+
+            <div class="practice-list">
+                <div class="practice-item">
+                    <div class="practice-info">
+                        <span class="p-level easy">Dễ</span>
+                        <h4>Tính tổng hai số nguyên A và B</h4>
+                        <p>Cho hai số nguyên A và B, hãy viết chương trình in ra tổng A + B.</p>
+                    </div>
+                    <div class="practice-action">
+                        <span class="p-subs"><i class="fa-solid fa-check"></i> 12.5k đã giải</span>
+                        <button class="btn btn-outline btn-sm">Thử sức</button>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-info">
+                        <span class="p-level medium">Trung bình</span>
+                        <h4>Kểm tra Chuỗi Đối Xứng (Palindrome)</h4>
+                        <p>Kiểm tra xem một chuỗi kí tự nhập vào có phải là chuỗi palindrome hay không.</p>
+                    </div>
+                    <div class="practice-action">
+                        <span class="p-subs"><i class="fa-solid fa-check"></i> 8.2k đã giải</span>
+                        <button class="btn btn-outline btn-sm">Thử sức</button>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-info">
+                        <span class="p-level hard">Khó</span>
+                        <h4>Tìm Đường Đi Ngắn Nhất Trên Đồ Thị</h4>
+                        <p>Áp dụng thuật toán Dijkstra để tìm đường đi ngắn nhất giữa hai đỉnh.</p>
+                    </div>
+                    <div class="practice-action">
+                        <span class="p-subs"><i class="fa-solid fa-check"></i> 3.1k đã giải</span>
+                        <button class="btn btn-outline btn-sm">Thử sức</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">
+                    <i class="fa-solid fa-code"></i> Code<span>Learn</span>
+                </a>
+                <p>Nền tảng hỗ trợ học và thực hành lập trình trực tuyến hàng đầu, kết nối cộng đồng lập trình viên Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Khóa học</h4>
+                <ul>
+                    <li><a href="#">Lập trình C++</a></li>
+                    <li><a href="#">Lập trình Java</a></li>
+                    <li><a href="#">Lập trình Python</a></li>
+                    <li><a href="#">Lập trình Web Frontend</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tính năng</h4>
+                <ul>
+                    <li><a href="#">Luyện tập Codewars</a></li>
+                    <li><a href="#">Thi đấu (Contest)</a></li>
+                    <li><a href="#">Diễn đàn thảo luận</a></li>
+                    <li><a href="#">Bảng xếp hạng</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <p><i class="fa-solid fa-envelope"></i> support@codelearn.io</p>
+                <p><i class="fa-solid fa-phone"></i> 1900 xxxx</p>
+                <p><i class="fa-solid fa-location-dot"></i> Hà Nội, Việt Nam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 CodeLearn. All rights reserved. Designed for UI Demo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3 id="modalTitle">Đăng Nhập</h3>
+            </div>
+            <form class="auth-form" id="authForm" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Nhập email của bạn" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Đồng ý</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
