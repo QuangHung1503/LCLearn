@@ -241,7 +241,139 @@
             </div>
         </div>
     </section>
+    <!-- PRO LEADERBOARD SECTION -->
+    <section class="section ranking-section" id="ranking">
+        <div class="container">
+            <!-- Header có hiệu ứng Badge & Gradient -->
+            <div class="section-header text-center">
+                <span class="pro-badge"><i class="fa-solid fa-fire"></i> BANG HOÀNG GIA</span>
+                <h2 class="title-gradient">Bảng Xếp Hạng Cao Thủ</h2>
+                <p>Thi đua cày XP, chinh phục ngôi vương và thăng hạng danh hiệu mỗi tuần!</p>
+            </div>
 
+            <!-- Bộ lọc thời gian (Tabs) -->
+            <div class="ranking-tabs">
+                <button class="rank-tab-btn active"><i class="fa-solid fa-bolt"></i> Tuần này</button>
+                <button class="rank-tab-btn"><i class="fa-solid fa-calendar-days"></i> Tháng này</button>
+                <button class="rank-tab-btn"><i class="fa-solid fa-trophy"></i> Hạng Cao Nhất</button>
+            </div>
+
+            <!-- TOP 3 PODIUM (BỆ PHÓNG 3D VIP) -->
+            <div class="podium-3d-wrapper">
+                <!-- HẠNG 2 (SILVER) -->
+                <div class="podium-card rank-silver">
+                    <div class="rank-crown"><i class="fa-solid fa-crown"></i></div>
+                    <div class="avatar-ring silver-glow">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=BaoCoder" alt="Top 2">
+                        <span class="rank-number">2</span>
+                    </div>
+                    <h3 class="user-name">Bảo Coder</h3>
+                    <span class="rank-badge badge-silver">Lập Trình Viên</span>
+                    <div class="xp-pill"><i class="fa-solid fa-bolt"></i> 1,850 XP</div>
+                </div>
+
+                <!-- HẠNG 1 (GOLD - NỔI BẬT NHẤT) -->
+                <div class="podium-card rank-gold">
+                    <div class="rank-crown gold-glow-text"><i class="fa-solid fa-crown"></i></div>
+                    <div class="avatar-ring gold-glow">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=AnhDevPro" alt="Top 1">
+                        <span class="rank-number">1</span>
+                    </div>
+                    <h3 class="user-name">AnhDevPro</h3>
+                    <span class="rank-badge badge-gold"><i class="fa-solid fa-gem"></i> Cao Thủ</span>
+                    <div class="xp-pill gold-xp"><i class="fa-solid fa-bolt"></i> 2,400 XP</div>
+                </div>
+
+                <!-- HẠNG 3 (BRONZE) -->
+                <div class="podium-card rank-bronze">
+                    <div class="rank-crown"><i class="fa-solid fa-crown"></i></div>
+                    <div class="avatar-ring bronze-glow">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CuongMaster" alt="Top 3">
+                        <span class="rank-number">3</span>
+                    </div>
+                    <h3 class="user-name">Cường Master</h3>
+                    <span class="rank-badge badge-bronze">Lập Trình Viên</span>
+                    <div class="xp-pill"><i class="fa-solid fa-bolt"></i> 1,600 XP</div>
+                </div>
+            </div>
+
+            <!-- BẢNG DANH SÁCH DANH DỰ (TABLE CARD) -->
+            <div class="ranking-list-card">
+                <div class="table-responsive">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Thứ hạng</th>
+                                <th>Học viên</th>
+                                <th>Danh hiệu (Rank)</th>
+                                <th>Tiến trình Level</th>
+                                <th class="text-right">Điểm KNT (XP)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Dữ liệu mẫu xịn xò (Tự động hóa qua JS) -->
+                            <tr>
+                                <td class="text-center rank-col"><span class="rank-badge-item">#4</span></td>
+                                <td>
+                                    <div class="user-info-cell">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ThanhDat" class="user-avatar-sm">
+                                        <div>
+                                            <div class="user-fullname">Thành Đạt</div>
+                                            <span class="user-sub">Đã giải 14 bài</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rank-badge badge-silver">Lập Trình Viên</span></td>
+                                <td>
+                                    <div class="level-progress-bar">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                </td>
+                                <td class="text-right xp-val"><i class="fa-solid fa-bolt"></i> 1,200 XP</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center rank-col"><span class="rank-badge-item">#5</span></td>
+                                <td>
+                                    <div class="user-info-cell">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=MinhHoang" class="user-avatar-sm">
+                                        <div>
+                                            <div class="user-fullname">Minh Hoàng</div>
+                                            <span class="user-sub">Đã giải 10 bài</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rank-badge badge-bronze">Tập Sự</span></td>
+                                <td>
+                                    <div class="level-progress-bar">
+                                        <div class="progress-fill" style="width: 45%;"></div>
+                                    </div>
+                                </td>
+                                <td class="text-right xp-val"><i class="fa-solid fa-bolt"></i> 950 XP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- THẺ RANK HIỆN TẠI CỦA BẠN (PINNED AT BOTTOM) -->
+                <div class="my-rank-banner">
+                    <div class="my-rank-info">
+                        <span class="my-tag">VỊ TRÍ CỦA BẠN</span>
+                        <div class="user-info-cell">
+                            <div class="my-avatar">BẠN</div>
+                            <div>
+                                <div class="user-fullname">Học viên LCLearn</div>
+                                <span class="user-sub">Cần thêm 150 XP nữa để lên Hạng 8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="my-rank-stats">
+                        <span class="my-rank-num">Hạng #9</span>
+                        <span class="xp-pill gold-xp"><i class="fa-solid fa-bolt"></i> 450 XP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
