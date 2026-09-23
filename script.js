@@ -60,7 +60,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     animateCounters();
+    const courseDetailLinks = document.querySelectorAll('.course-card .btn-link');
 
+    courseDetailLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const savedUser = localStorage.getItem("userLoggedIn");
+
+            // Nếu CHƯA ĐĂNG NHẬP
+            if (!savedUser) {
+                e.preventDefault(); // Ngăn trình duyệt chuyển trang course-detail.html
+
+                alert("Bạn cần Đăng nhập / Đăng ký tài khoản để xem nội dung khóa học này!");
+                
+                // Tự động bật Modal Đăng nhập lên
+                if (typeof openModal === "function") {
+                    openModal('login');
+                } else {
+                    const authModal = document.getElementById("authModal");
+                    if (authModal) authModal.classList.add("open");
+                }
+            }
+        });
+    });
     // 4. Modal Authentication & Auth Logic
     const authModal = document.getElementById("authModal");
     const btnLogin = document.getElementById("btnLogin");

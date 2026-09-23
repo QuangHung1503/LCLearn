@@ -194,4 +194,14 @@
         });
     </script>
 </body>
+<!-- SCRIPT KIỂM TRA BẮT BỘC ĐĂNG NHẬP -->
+    <script>
+        (function() {
+            const savedUser = localStorage.getItem("userLoggedIn");
+            if (!savedUser) {
+                alert("Bạn chưa đăng nhập! Vui lòng đăng nhập từ trang chủ để xem bài học.");
+                window.location.href = "index.html"; // Chuyển hướng về lại trang chủ
+            }
+        })();
+    </script>
 </html>
