@@ -311,5 +311,40 @@
     </div>
 
     <script src="script.js"></script>
+    <!-- CHATBOT WIDGET -->
+<div class="chatbot-wrapper">
+    <!-- Nút tròn mở khung chat -->
+    <button class="chat-toggle-btn" id="chatToggleBtn">
+        <i class="fa-solid fa-comments"></i>
+    </button>
+
+    <!-- Hộp thoại Chatbot -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fa-solid fa-robot"></i>
+                <span>Trợ lý LCLearn</span>
+            </div>
+            <button class="chat-close-btn" id="chatCloseBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            </div>
+
+            <!-- Khung hiển thị nội dung tin nhắn -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <p>Xin chào! Mình là trợ lý ảo LCLearn. Bạn cần hỗ trợ gì về khóa học hay bài tập hôm nay?</p>
+                </div>
+            </div>
+
+            <!-- Khung nhập tin nhắn -->
+            <form class="chat-input-area" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn..." required autocomplete="off">
+                <button type="submit" class="chat-send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
