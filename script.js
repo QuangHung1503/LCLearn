@@ -1,3 +1,71 @@
+// KHO DỮ LIỆU CÁC KHÓA HỌC (Đã cập nhật đúng link YouTube theo nội dung)
+const coursesData = {
+    "cpp": {
+        title: "Lập trình C++ Cơ Bản Cho Người Mới Bắt Đầu",
+        lessons: [
+            { 
+                title: "Bài 1: Giới thiệu C++ & Cài đặt môi trường VS Code / Dev-C++", 
+                video: "https://www.youtube.com/embed/j8nAHeVKL08?si=UwUuoNnnJpwFu1rG" 
+            },
+            { 
+                title: "Bài 2: Biến, Kiểu dữ liệu & Nhập xuất cơ bản", 
+                video: "https://www.youtube.com/embed/oW2r0r_i5Ps?si=1ScXdl3C3fE4tc8V" 
+            },
+            { 
+                title: "Bài 3: Toán tử & Phép toán trong C++", 
+                video: "https://www.youtube.com/embed/jigb6W35zHc?si=LChWseRZ3WSIydWZ" 
+            },
+            { 
+                title: "Bài 4: Cấu trúc rẽ nhánh If - Else", 
+                video: "https://www.youtube.com/embed/JrnQ-915czY?si=1fkQPs7HXaTIHmwv" 
+            },
+            { 
+                title: "Bài 5: Cấu trúc lựa chọn Switch - Case", 
+                video: "https://www.youtube.com/embed/J05uoTbGOvQ?si=4fYw5iLJCsMbgWK9" 
+            }
+        ]
+    },
+    "js": {
+        title: "Lập Trình Web Toàn Diện Với JavaScript",
+        lessons: [
+            { 
+                title: "Bài 1: Giới thiệu JavaScript & Cú pháp cơ bản", 
+                video: "https://www.youtube.com/embed/W6NZfCO5SIk" 
+            },
+            { 
+                title: "Bài 2: Khai báo Biến (var, let, const) & Kiểu dữ liệu", 
+                video: "https://www.youtube.com/embed/PFmuCDHHpwk?si=5_1bqpRPOW4qiQ22" 
+            }
+        ]
+    },
+    "dsa": {
+        title: "Cấu Trúc Dữ Liệu & Giải Thuật Ứng Dụng",
+        lessons: [
+            { 
+                title: "Bài 1: Tổng quan về Độ phức tạp thuật toán Big-O", 
+                video: "https://www.youtube.com/embed/g2o22C3CRfU" 
+            },
+            { 
+                title: "Bài 2: Cấu trúc dữ liệu Mảng & Danh sách liên kết", 
+                video: "https://www.youtube.com/embed/RBSGKlAvoiM" 
+            }
+        ]
+    },
+    "python": {
+        title: "Lập Trình Python Nhập Môn Nhanh Nhất",
+        lessons: [
+            { 
+                title: "Bài 1: Cài đặt Python & Chạy chương trình Hello World", 
+                video: "https://www.youtube.com/embed/kqtD5dpn9C8" 
+            },
+            { 
+                title: "Bài 2: Kiểu dữ liệu & Câu lệnh điều kiện trong Python", 
+                video: "https://www.youtube.com/embed/rfscVS0vtbw" 
+            }
+        ]
+    }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Mobile Menu Toggle
     const menuToggle = document.getElementById("menuToggle");
@@ -60,29 +128,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     animateCounters();
+
+    // 4. Bắt buộc Đăng nhập khi ấn vào Chi tiết khóa học
     const courseDetailLinks = document.querySelectorAll('.course-card .btn-link');
 
     courseDetailLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const savedUser = localStorage.getItem("userLoggedIn");
 
-            // Nếu CHƯA ĐĂNG NHẬP
             if (!savedUser) {
-                e.preventDefault(); // Ngăn trình duyệt chuyển trang course-detail.html
-
+                e.preventDefault();
                 alert("Bạn cần Đăng nhập / Đăng ký tài khoản để xem nội dung khóa học này!");
-                
-                // Tự động bật Modal Đăng nhập lên
-                if (typeof openModal === "function") {
-                    openModal('login');
-                } else {
-                    const authModal = document.getElementById("authModal");
-                    if (authModal) authModal.classList.add("open");
-                }
+                openModal('login');
             }
         });
     });
-    // 4. Modal Authentication & Auth Logic
+
+    // 5. Modal Authentication & Auth Logic
     const authModal = document.getElementById("authModal");
     const btnLogin = document.getElementById("btnLogin");
     const btnRegister = document.getElementById("btnRegister");
@@ -95,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const registerForm = document.getElementById("registerForm");
     const navActions = document.querySelector(".nav-actions");
 
-    // Hàm chuyển Tab trong Modal
     const switchAuthTab = (type) => {
         if (type === 'login') {
             if (tabLoginBtn) tabLoginBtn.classList.add("active");
@@ -110,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const openModal = (type) => {
+    window.openModal = (type) => {
         switchAuthTab(type);
         if (authModal) authModal.classList.add("open");
     };
@@ -126,7 +187,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modalClose) modalClose.addEventListener("click", closeModal);
     if (modalOverlay) modalOverlay.addEventListener("click", closeModal);
 
-    // Xử lý khi Đăng Nhập
     if (loginForm) {
         loginForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -141,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Xử lý khi Đăng Ký
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -155,7 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Kiểm tra trạng thái Đăng nhập
     function checkUserLogin() {
         const savedUser = localStorage.getItem("userLoggedIn");
         if (savedUser && navActions) {
@@ -179,7 +237,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
     checkUserLogin();
 
-    // 5. Chatbot Widget Logic
+    // 6. Xử lý Tải khóa học động cho trang course-detail.html
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('id') || 'cpp';
+    const currentCourse = coursesData[courseId];
+
+    if (currentCourse && document.querySelector(".sidebar-playlist")) {
+        document.title = currentCourse.title + " - LCLearn";
+
+        const lessonListContainer = document.querySelector(".lesson-list");
+        if (lessonListContainer) {
+            lessonListContainer.innerHTML = "";
+
+            currentCourse.lessons.forEach((lesson, index) => {
+                const isActive = index === 0 ? "active" : "";
+                const lessonItem = document.createElement("li");
+                lessonItem.className = `lesson-item ${isActive}`;
+                lessonItem.innerHTML = `
+                    <a href="javascript:void(0)" class="lesson-link" data-video="${lesson.video}" data-title="${lesson.title}">
+                        <i class="fa-regular fa-circle-play"></i>
+                        <span>${lesson.title}</span>
+                    </a>
+                `;
+                lessonListContainer.appendChild(lessonItem);
+            });
+        }
+
+        const firstLesson = currentCourse.lessons[0];
+        const mainVideo = document.getElementById("mainVideo");
+        const lessonTitle = document.querySelector(".lesson-header h2");
+
+        if (firstLesson) {
+            if (mainVideo) mainVideo.src = firstLesson.video;
+            if (lessonTitle) lessonTitle.innerText = firstLesson.title;
+        }
+
+        // Sự kiện click chuyển bài học
+        document.querySelectorAll(".lesson-link").forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const videoUrl = this.getAttribute("data-video");
+                const titleText = this.getAttribute("data-title");
+
+                if (videoUrl && mainVideo) mainVideo.src = videoUrl;
+                if (titleText && lessonTitle) lessonTitle.innerText = titleText;
+
+                document.querySelectorAll(".lesson-item").forEach(item => item.classList.remove("active"));
+                this.parentElement.classList.add("active");
+            });
+        });
+    }
+
+    // 7. Chatbot Widget Logic
     const chatToggleBtn = document.getElementById("chatToggleBtn");
     const chatCloseBtn = document.getElementById("chatCloseBtn");
     const chatBox = document.getElementById("chatBox");
@@ -188,15 +297,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const chatMessages = document.getElementById("chatMessages");
 
     if (chatToggleBtn && chatBox) {
-        chatToggleBtn.addEventListener("click", () => {
-            chatBox.classList.toggle("open");
-        });
+        chatToggleBtn.addEventListener("click", () => chatBox.classList.toggle("open"));
     }
 
     if (chatCloseBtn && chatBox) {
-        chatCloseBtn.addEventListener("click", () => {
-            chatBox.classList.remove("open");
-        });
+        chatCloseBtn.addEventListener("click", () => chatBox.classList.remove("open"));
     }
 
     if (chatForm) {
@@ -230,12 +335,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return "Chào bạn! Chúc bạn một ngày học tập hiệu quả!";
         } else if (text.includes("khóa học") || text.includes("khoa hoc")) {
             return "LCLearn cung cấp các khóa học C++, JavaScript, Python và DSA từ cơ bản đến nâng cao. Bạn quan tâm ngôn ngữ nào?";
-        } else if (text.includes("c++")) {
-            return "Khóa C++ gồm nhiều bài học chi tiết có kèm video và giáo trình thực hành. Bạn có thể xem tại mục Khóa Học!";
-        } else if (text.includes("đăng ký") || text.includes("tai khoản") || text.includes("đăng nhập")) {
-            return "Bạn bấm vào nút 'Đăng nhập' hoặc 'Đăng ký' ở góc phải phía trên thanh Menu nhé!";
-        } else if (text.includes("giá") || text.includes("học phí") || text.includes("tiền")) {
-            return "Tất cả bài học cơ bản trên LCLearn hiện tại đều hoàn toàn Miễn Phí!";
         } else {
             return "Cảm ơn câu hỏi của bạn. Ban quản trị sẽ sớm hồi đáp chi tiết hơn qua email!";
         }

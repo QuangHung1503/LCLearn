@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lập trình C++ Cơ Bản - LCLearn</title>
+    <title>Chi Tiết Khóa Học - LCLearn</title>
+    <!-- Kiểm tra đăng nhập ngay lập tức -->
+    <script>
+        (function() {
+            const savedUser = localStorage.getItem("userLoggedIn");
+            if (!savedUser) {
+                alert("Bạn chưa đăng nhập! Vui lòng đăng nhập từ trang chủ để xem bài học.");
+                window.location.href = "index.html";
+            }
+        })();
+    </script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -33,16 +43,14 @@
         </div>
     </header>
 
-    <!-- NỔI BẬT: GIAO DIỆN HỌC BÀI (VIDEO + GIÁO TRÌNH) -->
+    <!-- GIAO DIỆN HỌC BÀI -->
     <main class="learning-container container">
-        
-        <!-- CỘT TRÁI: VIDEO & NỘI DUNG BÀI HỌC -->
         <div class="main-content">
             <!-- 1. Trình phát Video -->
             <div class="video-wrapper">
                 <iframe 
                     id="mainVideo"
-                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    src="" 
                     title="Video bài giảng" 
                     allowfullscreen>
                 </iframe>
@@ -50,158 +58,61 @@
 
             <!-- Header bài học -->
             <div class="lesson-header">
-                <h2>Bài 1: Giới thiệu ngôn ngữ C++ & Cài đặt môi trường IDE</h2>
+                <h2>Đang tải bài giảng...</h2>
                 <div class="lesson-meta">
                     <span><i class="fa-regular fa-clock"></i> 15 phút</span>
                     <span><i class="fa-solid fa-eye"></i> 12,450 lượt xem</span>
                 </div>
             </div>
 
-            <!-- Tab Chuyển đổi: Giáo trình / Bài tập / Thảo luận -->
+            <!-- Tab Chuyển đổi -->
             <div class="content-tabs">
-                <button class="tab-btn active" onclick="switchTab('curriculum')"><i class="fa-solid fa-book-open"></i> Giáo trình</button>
-                <button class="tab-btn" onclick="switchTab('exercise')"><i class="fa-solid fa-code"></i> Bài tập đi kèm</button>
-                <button class="tab-btn" onclick="switchTab('comments')"><i class="fa-regular fa-comments"></i> Thảo luận</button>
+                <button class="tab-btn active" onclick="switchTab(event, 'curriculum')"><i class="fa-solid fa-book-open"></i> Giáo trình</button>
+                <button class="tab-btn" onclick="switchTab(event, 'exercise')"><i class="fa-solid fa-code"></i> Bài tập đi kèm</button>
+                <button class="tab-btn" onclick="switchTab(event, 'comments')"><i class="fa-regular fa-comments"></i> Thảo luận</button>
             </div>
 
-            <!-- 2. Nội dung Giáo trình (Markdown/HTML Text) -->
+            <!-- Nội dung Giáo trình -->
             <div class="tab-content active" id="curriculum">
                 <div class="doc-body">
-                    <h3>1. C++ là gì?</h3>
-                    <p>C++ là một ngôn ngữ lập trình bậc trung được phát triển bởi Bjarne Stroustrup từ năm 1979 tại Phòng thí nghiệm Bell. C++ mở rộng từ ngôn ngữ C, bổ sung thêm các tính năng như lập trình hướng đối tượng (OOP).</p>
-                    
-                    <h3>2. Cài đặt môi trường Dev-C++ / Code::Blocks</h3>
-                    <ul>
-                        <li>Tải phần mềm Dev-C++ hoặc VS Code.</li>
-                        <li>Cấu hình trình biên dịch MinGW GCC/G++.</li>
-                        <li>Tạo file mới có đuôi <code>.cpp</code> và tiến hành viết chương trình đầu tiên.</li>
-                    </ul>
-
-                    <h3>3. Chương trình C++ đầu tiên</h3>
-                    <div class="code-card">
-                        <pre class="code-block"><code><span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
-<span class="keyword">using namespace</span> std;
-
-<span class="type">int</span> <span class="function">main</span>() {
-    cout &lt;&lt; <span class="string">"Hello, LCLearn!"</span>;
-    <span class="keyword">return</span> <span class="number">0</span>;
-}</code></pre>
-                    </div>
+                    <h3>1. Tổng quan nội dung</h3>
+                    <p>Chào mừng bạn đến với khóa học. Hãy theo dõi video và hoàn thành bài tập thực hành bên dưới.</p>
                 </div>
             </div>
 
             <div class="tab-content" id="exercise" style="display: none;">
-                <p>Bài tập thực hành: Viết chương trình in ra dòng chữ "Chào mừng đến với C++!".</p>
+                <p style="padding: 20px;">Bài tập thực hành: Viết chương trình thực hành theo hướng dẫn trong video.</p>
             </div>
 
             <div class="tab-content" id="comments" style="display: none;">
-                <p>Khu vực bình luận & hỏi đáp cùng giảng viên.</p>
+                <p style="padding: 20px;">Khu vực bình luận & hỏi đáp cùng giảng viên.</p>
             </div>
         </div>
 
-        <!-- CỘT PHẢI: DANH SÁCH CHƯƠNG & BÀI HỌC (SIDEBAR) -->
+        <!-- CỘT PHẢI: DANH SÁCH BÀI HỌC -->
         <aside class="sidebar-playlist">
             <h3>Nội dung khóa học</h3>
-            <p class="progress-text">Đã hoàn thành 1/12 bài học</p>
+            <p class="progress-text">Danh sách bài học</p>
 
             <div class="chapter-list">
-                <!-- Chương 1 -->
                 <div class="chapter-item">
-                    <div class="chapter-title">Chương 1: Giới thiệu & Căn bản</div>
                     <ul class="lesson-list">
-                        <li class="lesson-item active">
-                            <a href="javascript:void(0)" class="lesson-link" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-title="Bài 1: Giới thiệu C++ & Cài đặt IDE">
-                                <i class="fa-regular fa-circle-play"></i>
-                                <span>1. Giới thiệu C++ & Cài đặt IDE</span>
-                            </a>
-                        </li>
-                        <li class="lesson-item">
-                            <a href="javascript:void(0)" class="lesson-link" data-video="https://www.youtube.com/embed/1v_4dL8l8pE" data-title="Bài 2: Biến & Kiểu dữ liệu trong C++">
-                                <i class="fa-regular fa-circle-play"></i>
-                                <span>2. Biến & Kiểu dữ liệu</span>
-                            </a>
-                        </li>
-                        <li class="lesson-item">
-                            <a href="javascript:void(0)" class="lesson-link" data-video="https://www.youtube.com/embed/kJQP7kiw5Fk" data-title="Bài 3: Nhập xuất dữ liệu (cin, cout)">
-                                <i class="fa-regular fa-circle-play"></i>
-                                <span>3. Nhập xuất dữ liệu (cin, cout)</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-<!-- Bạn chỉ cần copy khối <li class="lesson-item">...</li> và thay đường dẫn video YouTube vào data-video -->
-                <!-- Chương 2 -->
-                <div class="chapter-item">
-                    <div class="chapter-title">Chương 2: Cấu trúc rẽ nhánh</div>
-                    <ul class="lesson-list">
-                        <li class="lesson-item">
-                            <a href="javascript:void(0)" class="lesson-link" data-video="https://www.youtube.com/embed/fJkYlXrKuBQ?si=hv47_PA41Ig1vJvK" data-title="Bài 4: Câu lệnh If - Else">
-                                <i class="fa-regular fa-circle-play"></i>
-                                <span>4. Câu lệnh If - Else</span>
-                            </a>
-                        </li>
-                        <li class="lesson-item">
-                            <a href="javascript:void(0)" class="lesson-link" data-video="https://www.youtube.com/embed/kJQP7kiw5Fk" data-title="Bài 5: Câu lệnh Switch - Case">
-                                <i class="fa-regular fa-circle-play"></i>
-                                <span>5. Câu lệnh Switch - Case</span>
-                            </a>
-                        </li>
+                        <!-- Đồ tự động render từ JavaScript -->
                     </ul>
                 </div>
             </div>
         </aside>
-
     </main>
 
-    <script src="color.js"></script>
+    <script src="script.js"></script>
     <script>
-        // JS đơn giản để chuyển tab bài học
-        function switchTab(tabId) {
+        function switchTab(evt, tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.content-tabs .tab-btn').forEach(el => el.classList.remove('active'));
             
             document.getElementById(tabId).style.display = 'block';
-            event.currentTarget.classList.add('active');
+            if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
         }
     </script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const lessonLinks = document.querySelectorAll(".lesson-link");
-            const mainVideo = document.getElementById("mainVideo");
-            const lessonTitle = document.querySelector(".lesson-header h2");
-
-            lessonLinks.forEach(link => {
-                link.addEventListener("click", function(e) {
-                    e.preventDefault();
-
-                    // 1. Lấy link video và tiêu đề từ thuộc tính data-
-                    const videoUrl = this.getAttribute("data-video");
-                    const titleText = this.getAttribute("data-title");
-
-                    // 2. Cập nhật src cho iframe và tiêu đề bài học
-                    if (videoUrl && mainVideo) {
-                        mainVideo.src = videoUrl;
-                    }
-                    if (titleText && lessonTitle) {
-                        lessonTitle.innerText = titleText;
-                    }
-
-                    // 3. Đổi trạng thái active cho bài học đang chọn
-                    document.querySelectorAll(".lesson-item").forEach(item => item.classList.remove("active"));
-                    this.parentElement.classList.add("active");
-                });
-            });
-        });
-    </script>
 </body>
-<!-- SCRIPT KIỂM TRA BẮT BỘC ĐĂNG NHẬP -->
-    <script>
-        (function() {
-            const savedUser = localStorage.getItem("userLoggedIn");
-            if (!savedUser) {
-                alert("Bạn chưa đăng nhập! Vui lòng đăng nhập từ trang chủ để xem bài học.");
-                window.location.href = "index.html"; // Chuyển hướng về lại trang chủ
-            }
-        })();
-    </script>
 </html>
