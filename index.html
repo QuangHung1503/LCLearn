@@ -288,56 +288,73 @@
         </div>
     </footer>
 
-    <!-- Auth Modal -->
+    <!-- AUTH MODAL (ĐÃ XÓA KHỐI LẶP, CHỈ GIỮ 1 KHỐI DUY NHẤT) -->
     <div class="modal" id="authModal">
         <div class="modal-overlay"></div>
         <div class="modal-content">
             <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-header">
-                <h3 id="modalTitle">Đăng Nhập</h3>
+
+            <!-- Tab chuyển đổi Đăng nhập / Đăng ký -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLoginBtn">Đăng Nhập</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn">Đăng Ký</button>
             </div>
-            <form class="auth-form" id="authForm" onsubmit="event.preventDefault();">
+
+            <!-- FORM 1: ĐĂNG NHẬP -->
+            <form class="auth-form active" id="loginForm">
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Nhập email của bạn" required>
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Nhập email của bạn" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Mật khẩu</label>
-                    <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Đồng ý</button>
+                <button type="submit" class="btn btn-primary btn-block">Đăng Nhập</button>
+            </form>
+
+            <!-- FORM 2: ĐĂNG KÝ -->
+            <form class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="regName">Họ và tên</label>
+                    <input type="text" id="regName" placeholder="Nhập họ tên đầy đủ" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Nhập email của bạn" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Mật khẩu</label>
+                    <input type="password" id="regPassword" placeholder="Tạo mật khẩu" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Tạo Tài Khoản</button>
             </form>
         </div>
     </div>
 
-    <script src="script.js"></script>
     <!-- CHATBOT WIDGET -->
-<div class="chatbot-wrapper">
-    <!-- Nút tròn mở khung chat -->
-    <button class="chat-toggle-btn" id="chatToggleBtn">
-        <i class="fa-solid fa-comments"></i>
-    </button>
+    <div class="chatbot-wrapper">
+        <button class="chat-toggle-btn" id="chatToggleBtn">
+            <i class="fa-solid fa-comments"></i>
+        </button>
 
-    <!-- Hộp thoại Chatbot -->
-    <div class="chat-box" id="chatBox">
-        <div class="chat-header">
-            <div class="chat-title">
-                <i class="fa-solid fa-robot"></i>
-                <span>Trợ lý LCLearn</span>
-            </div>
-            <button class="chat-close-btn" id="chatCloseBtn">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Trợ lý LCLearn</span>
+                </div>
+                <button class="chat-close-btn" id="chatCloseBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
-            <!-- Khung hiển thị nội dung tin nhắn -->
             <div class="chat-messages" id="chatMessages">
                 <div class="message bot">
                     <p>Xin chào! Mình là trợ lý ảo LCLearn. Bạn cần hỗ trợ gì về khóa học hay bài tập hôm nay?</p>
                 </div>
             </div>
 
-            <!-- Khung nhập tin nhắn -->
             <form class="chat-input-area" id="chatForm">
                 <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn..." required autocomplete="off">
                 <button type="submit" class="chat-send-btn">
@@ -346,5 +363,7 @@
             </form>
         </div>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

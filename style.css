@@ -920,3 +920,47 @@ ul {
         height: 400px;
     }
 }
+/*Đăng nhập đăng ký */
+/* --- AUTH MODAL IMPROVEMENTS --- */
+.auth-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border-color, #e2e8f0);
+    margin-bottom: 20px;
+}
+
+.auth-tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted, #6c757d);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.auth-tab-btn.active {
+    color: var(--primary-color, #0066ff);
+    border-bottom-color: var(--primary-color, #0066ff);
+}
+
+.user-profile-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--primary-color, #0066ff);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
