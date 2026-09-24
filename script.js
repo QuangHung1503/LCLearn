@@ -523,3 +523,313 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+let board = [];
+let score = 0;
+
+function openGame(title) {
+    document.getElementById('gameModal').classList.add('open');
+    init2048();
+}
+
+function closeGameModal() {
+    document.getElementById('gameModal').classList.remove('open');
+}
+
+// Khởi tạo bàn chơi 4x4
+function init2048() {
+    board = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+    ];
+    score = 0;
+    
+    // Ẩn lớp phủ Game Over khi chơi mới
+    const overlay = document.getElementById('gameOverOverlay');
+    if (overlay) overlay.style.display = 'none';
+
+    spawnTile();
+    spawnTile();
+    render2048();
+}
+
+function spawnTile() {
+    let emptyCells = [];
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+            if (board[r][c] === 0) emptyCells.push({r, c});
+        }
+    }
+    if (emptyCells.length > 0) {
+        let rand = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        board[rand.r][rand.c] = Math.random() < 0.9 ? 2 : 4;
+    }
+}
+
+function render2048() {
+    const grid = document.getElementById('grid2048');
+    document.getElementById('score2048').innerText = score;
+    grid.innerHTML = '';
+    
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+            let val = board[r][c];
+            let cell = document.createElement('div');
+            cell.className = 'cell-2048';
+            if (val > 0) {
+                cell.setAttribute('data-val', val);
+                cell.innerText = val;
+            }
+            grid.appendChild(cell);
+        }
+    }
+}
+
+// Bắt sự kiện phím mũi tên
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('gameModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    
+    // Nếu đang hiện Game Over thì ngưng di chuyển
+    const overlay = document.getElementById('gameOverOverlay');
+    if (overlay && overlay.style.display === 'flex') return;
+
+    let moved = false;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') moved = moveLeft();
+        if (e.key === 'ArrowRight') moved = moveRight();
+        if (e.key === 'ArrowUp') moved = moveUp();
+        if (e.key === 'ArrowDown') moved = moveDown();
+
+        if (moved) {
+            spawnTile();
+            render2048();
+
+            // Kiểm tra xem đã hết nước đi (Game Over) chưa
+            if (checkGameOver()) {
+                if (overlay) overlay.style.display = 'flex';
+            }
+        }
+    }
+});
+
+// Hàm kiểm tra hết nước đi
+function checkGameOver() {
+    // 1. Còn ô trống thì chưa thua
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+            if (board[r][c] === 0) return false;
+        }
+    }
+
+    // 2. Còn 2 ô nằm cạnh nhau theo hàng ngang trùng giá trị thì chưa thua
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 3; c++) {
+            if (board[r][c] === board[r][c + 1]) return false;
+        }
+    }
+
+    // 3. Còn 2 ô nằm cạnh nhau theo hàng dọc trùng giá trị thì chưa thua
+    for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+            if (board[r][c] === board[r + 1][c]) return false;
+        }
+    }
+
+    // Hết ô trống và không còn nước gộp -> GAME OVER
+    return true;
+}
+
+function slide(row) {
+    let arr = row.filter(val => val);
+    for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] === arr[i + 1]) {
+            arr[i] *= 2;
+            score += arr[i];
+            arr[i + 1] = 0;
+        }
+    }
+    arr = arr.filter(val => val);
+    while (arr.length < 4) arr.push(0);
+    return arr;
+}
+
+function moveLeft() {
+    let changed = false;
+    for (let r = 0; r < 4; r++) {
+        let newRow = slide(board[r]);
+        if (JSON.stringify(board[r]) !== JSON.stringify(newRow)) changed = true;
+        board[r] = newRow;
+    }
+    return changed;
+}
+
+function moveRight() {
+    let changed = false;
+    for (let r = 0; r < 4; r++) {
+        let reversed = [...board[r]].reverse();
+        let newRow = slide(reversed).reverse();
+        if (JSON.stringify(board[r]) !== JSON.stringify(newRow)) changed = true;
+        board[r] = newRow;
+    }
+    return changed;
+}
+
+function moveUp() {
+    let changed = false;
+    for (let c = 0; c < 4; c++) {
+        let col = [board[0][c], board[1][c], board[2][c], board[3][c]];
+        let newCol = slide(col);
+        for (let r = 0; r < 4; r++) {
+            if (board[r][c] !== newCol[r]) changed = true;
+            board[r][c] = newCol[r];
+        }
+    }
+    return changed;
+}
+
+function moveDown() {
+    let changed = false;
+    for (let c = 0; c < 4; c++) {
+        let col = [board[3][c], board[2][c], board[1][c], board[0][c]];
+        let newCol = slide(col);
+        for (let r = 0; r < 4; r++) {
+            if (board[3 - r][c] !== newCol[r]) changed = true;
+            board[3 - r][c] = newCol[r];
+        }
+    }
+    return changed;
+}
+
+
+
+
+// =========================================================
+// LOGIC GAME RẮN SĂN MỒI (SNAKE GAME)
+// =========================================================
+let snake = [];
+let food = { x: 0, y: 0 };
+let dx = 20;
+let dy = 0;
+let snakeScore = 0;
+let snakeGameInterval = null;
+const gridSize = 20;
+const tileCount = 20;
+
+function openSnakeGame() {
+    const modal = document.getElementById('snakeModal');
+    if (modal) {
+        modal.classList.add('open');
+        initSnake();
+    }
+}
+
+function closeSnakeModal() {
+    const modal = document.getElementById('snakeModal');
+    if (modal) {
+        modal.classList.remove('open');
+        clearInterval(snakeGameInterval);
+    }
+}
+
+function initSnake() {
+    snake = [
+        { x: 160, y: 200 },
+        { x: 140, y: 200 },
+        { x: 120, y: 200 }
+    ];
+    dx = 20;
+    dy = 0;
+    snakeScore = 0;
+
+    const overlay = document.getElementById('snakeGameOverOverlay');
+    if (overlay) overlay.style.display = 'none';
+
+    spawnSnakeFood();
+    clearInterval(snakeGameInterval);
+    snakeGameInterval = setInterval(gameLoopSnake, 100);
+}
+
+function spawnSnakeFood() {
+    food.x = Math.floor(Math.random() * tileCount) * gridSize;
+    food.y = Math.floor(Math.random() * tileCount) * gridSize;
+}
+
+function gameLoopSnake() {
+    if (checkSnakeGameOver()) {
+        clearInterval(snakeGameInterval);
+        const overlay = document.getElementById('snakeGameOverOverlay');
+        if (overlay) overlay.style.display = 'flex';
+        return;
+    }
+
+    moveSnake();
+    drawSnakeGame();
+}
+
+function moveSnake() {
+    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+    snake.unshift(head);
+
+    // Kiểm tra ăn mồi
+    if (head.x === food.x && head.y === food.y) {
+        snakeScore += 10;
+        document.getElementById('snakeScore').innerText = snakeScore;
+        spawnSnakeFood();
+    } else {
+        snake.pop();
+    }
+}
+
+function checkSnakeGameOver() {
+    const head = snake[0];
+
+    // Tông tường
+    if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) return true;
+
+    // Tự cắn đuôi
+    for (let i = 1; i < snake.length; i++) {
+        if (head.x === snake[i].x && head.y === snake[i].y) return true;
+    }
+
+    return false;
+}
+
+function drawSnakeGame() {
+    const canvas = document.getElementById('snakeCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    // Xóa nền
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ mồi
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(food.x + gridSize / 2, food.y + gridSize / 2, gridSize / 2 - 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vẽ rắn
+    snake.forEach((segment, index) => {
+        ctx.fillStyle = index === 0 ? '#22c55e' : '#4ade80';
+        ctx.fillRect(segment.x + 1, segment.y + 1, gridSize - 2, gridSize - 2);
+    });
+}
+
+// Điều khiển phím cho Rắn
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('snakeModal');
+    if (!modal || !modal.classList.contains('open')) return;
+
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+
+        if (e.key === 'ArrowLeft' && dx === 0) { dx = -gridSize; dy = 0; }
+        if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -gridSize; }
+        if (e.key === 'ArrowRight' && dx === 0) { dx = gridSize; dy = 0; }
+        if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = gridSize; }
+    }
+});

@@ -24,7 +24,7 @@
                 <a href="#home" class="nav-link active">Trang chủ</a>
                 <a href="#courses" class="nav-link">Khóa học</a>
                 <a href="#practice" class="nav-link">Luyện tập</a>
-                <a href="#community" class="nav-link">Cộng đồng</a>
+                <a href="#gaming" class="nav-link"><i class="fa-solid fa-gamepad"></i> Giải trí</a>
                 <a href="#ranking" class="nav-link">Bảng xếp hạng</a>
             </nav>
             <div class="nav-actions">
@@ -241,6 +241,54 @@
                     <div class="practice-action">
                         <span class="p-subs"><i class="fa-solid fa-check"></i> 3.1k đã giải</span>
                         <button class="btn btn-outline btn-sm">Thử sức</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- GAMING SECTION -->
+    <section class="section gaming-section" id="gaming">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-gamepad"></i> Giải Trí</h2>
+                <p>Giải tỏa căng thẳng sau những giờ code mệt mỏi với các mini-game lập trình</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Game 1 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="tag tag-cpp">HOT</span>
+                        <img src="https://picsum.photos/400/220?random=5" alt="Game 2048">
+                    </div>
+                    <div class="card-body">
+                        <h3>Game 2048 Logic</h3>
+                        <p>Trò chơi tư duy ghép số giúp rèn luyện phản xạ và tư duy toán học.</p>
+                        <div class="card-footer">
+                            <span><i class="fa-solid fa-user"></i> Mini Game</span>
+                            <a href="javascript:void(0)" onclick="openGame('Game 2048', 'https://2048game.com/')" class="btn-link">
+                            Chơi ngay <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2: Rắn Săn Mồi -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="tag tag-js">Classic</span>
+                        <img src="https://picsum.photos/400/220?random=6" alt="Rắn săn mồi">
+                    </div>
+                    <div class="card-body">
+                        <h3>Rắn Săn Mồi (Snake)</h3>
+                        <p>Tựa game kinh điển được xây dựng hoàn toàn bằng HTML5 Canvas & JS.</p>
+                        <div class="card-footer">
+                            <span><i class="fa-solid fa-user"></i> Mini Game</span>
+                            <!-- SỬA DÒNG NÀY 👇 -->
+                            <a href="javascript:void(0)" onclick="openSnakeGame()" class="btn-link">
+                                Chơi ngay <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -538,5 +586,70 @@
     </div>
 
     <script src="script.js"></script>
+    <!-- MODAL GAME 2048 NỘI BỘ XỊN NGUYÊN BẢN -->
+    <div class="modal" id="gameModal">
+        <div class="modal-overlay" onclick="closeGameModal()"></div>
+        <div class="modal-content" style="max-width: 480px; width: 95%; padding: 25px; text-align: center; border-radius: 16px;">
+            <button class="modal-close" onclick="closeGameModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h3 style="font-size: 1.5rem; margin-bottom: 5px; color: var(--primary-color);"><i class="fa-solid fa-cubes"></i> Game 2048 Logic</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Dùng <b>4 phím mũi tên</b> để gộp các ô cùng số lại với nhau!</p>
+
+            <!-- Bảng điểm -->
+            <div style="display: flex; justify-content: space-around; margin-bottom: 15px;">
+                <div style="background: #f1f5f9; padding: 8px 20px; border-radius: 8px; font-weight: bold;">
+                    ĐIỂM: <span id="score2048" style="color: #2563eb;">0</span>
+                </div>
+                <button onclick="init2048()" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+            </div>
+
+            <!-- Khung bàn chơi 4x4 -->
+            <!-- Bọc bàn chơi và lớp phủ Game Over -->
+            <div style="position: relative; margin: 0 auto; width: 100%; aspect-ratio: 1/1;">
+                <!-- Khung bàn chơi 4x4 -->
+                <div id="grid2048" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #bbada0; padding: 10px; border-radius: 10px; width: 100%; height: 100%;">
+                </div>
+
+                <!-- Màn hình Game Over (Mặc định ẩn) -->
+                <div id="gameOverOverlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(238, 228, 218, 0.85); border-radius: 10px; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
+                    <h2 style="font-size: 2rem; color: #776e65; margin-bottom: 10px;">Game Over!</h2>
+                    <p style="color: #776e65; margin-bottom: 15px;">Hết nước đi hợp lệ rồi!</p>
+                    <button onclick="init2048()" class="btn btn-primary"><i class="fa-solid fa-rotate-right"></i> Thử lại ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
-</html>
+</html> 
+
+
+<!-- MODAL GAME RẮN SĂN MỒI -->
+<div class="modal" id="snakeModal">
+    <div class="modal-overlay" onclick="closeSnakeModal()"></div>
+    <div class="modal-content" style="max-width: 480px; width: 95%; padding: 25px; text-align: center; border-radius: 16px;">
+        <button class="modal-close" onclick="closeSnakeModal()"><i class="fa-solid fa-xmark"></i></button>
+        
+        <h3 style="font-size: 1.5rem; margin-bottom: 5px; color: #16a34a;"><i class="fa-solid fa-staff-snake"></i> Rắn Săn Mồi</h3>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Dùng <b>4 phím mũi tên</b> để điều khiển rắn ăn mồi!</p>
+
+        <!-- Bảng điểm -->
+        <div style="display: flex; justify-content: space-around; margin-bottom: 15px;">
+            <div style="background: #f1f5f9; padding: 8px 20px; border-radius: 8px; font-weight: bold;">
+                ĐIỂM: <span id="snakeScore" style="color: #16a34a;">0</span>
+            </div>
+            <button onclick="initSnake()" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+        </div>
+
+        <!-- Khung bàn chơi Canvas -->
+        <div style="position: relative; margin: 0 auto; width: 100%; aspect-ratio: 1/1;">
+            <canvas id="snakeCanvas" width="400" height="400" style="background: #1e293b; border-radius: 10px; width: 100%; height: 100%; display: block;"></canvas>
+
+            <!-- Màn hình Game Over -->
+            <div id="snakeGameOverOverlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); border-radius: 10px; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
+                <h2 style="font-size: 2rem; color: #ef4444; margin-bottom: 10px;">Game Over!</h2>
+                <p style="color: #e2e8f0; margin-bottom: 15px;">Rắn đã đâm vào tường hoặc tự cắn mình!</p>
+                <button onclick="initSnake()" class="btn btn-primary"><i class="fa-solid fa-rotate-right"></i> Thử lại ngay</button>
+            </div>
+        </div>
+    </div>
+</div>
