@@ -833,3 +833,473 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = gridSize; }
     }
 });
+// =========================================================
+// GAME 3: CỜ CARO (TIC-TAC-TOE)
+// =========================================================
+let caroBoardState = ['', '', '', '', '', '', '', '', ''];
+let caroPlayer = 'X';
+let caroActive = true;
+
+function openCaroGame() {
+    document.getElementById('caroModal').classList.add('open');
+    initCaro();
+}
+function closeCaroModal() {
+    document.getElementById('caroModal').classList.remove('open');
+}
+function initCaro() {
+    caroBoardState = ['', '', '', '', '', '', '', '', ''];
+    caroPlayer = 'X';
+    caroActive = true;
+    document.getElementById('caroStatus').innerHTML = 'Lượt của người chơi <b style="color:#ef4444">X</b>';
+    renderCaro();
+}
+function renderCaro() {
+    const board = document.getElementById('caroBoard');
+    board.innerHTML = '';
+    caroBoardState.forEach((val, index) => {
+        const cell = document.createElement('div');
+        cell.className = `caro-cell ${val.toLowerCase()}`;
+        cell.innerText = val;
+        cell.onclick = () => handleCaroClick(index);
+        board.appendChild(cell);
+    });
+}
+function handleCaroClick(index) {
+    if (caroBoardState[index] !== '' || !caroActive) return;
+    caroBoardState[index] = caroPlayer;
+    renderCaro();
+    if (checkCaroWin()) {
+        document.getElementById('caroStatus').innerHTML = `<b style="color: #22c55e;">Người chơi ${caroPlayer} đã CHẤN THẮNG! 🎉</b>`;
+        caroActive = false;
+        return;
+    }
+    if (!caroBoardState.includes('')) {
+        document.getElementById('caroStatus').innerHTML = '<b>Kết quả Hòa! 🤝</b>';
+        caroActive = false;
+        return;
+    }
+    caroPlayer = caroPlayer === 'X' ? 'O' : 'X';
+    const color = caroPlayer === 'X' ? '#ef4444' : '#2563eb';
+    document.getElementById('caroStatus').innerHTML = `Lượt của người chơi <b style="color:${color}">${caroPlayer}</b>`;
+}
+function checkCaroWin() {
+    const wins = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ];
+    return wins.some(comb => {
+        return comb.every(i => caroBoardState[i] === caroPlayer);
+    });
+}
+
+// =========================================================
+// GAME 4: LẬT HÌNH GHI NHỚ (MEMORY MATCH)
+// =========================================================
+const memoryIcons = ['fa-code', 'fa-bug', 'fa-terminal', 'fa-database', 'fa-laptop-code', 'fa-file-code', 'fa-keyboard', 'fa-robot'];
+let memoryCards = [];
+let flippedCards = [];
+let memoryMoves = 0;
+let matchedPairs = 0;
+
+function openMemoryGame() {
+    document.getElementById('memoryModal').classList.add('open');
+    initMemory();
+}
+function closeMemoryModal() {
+    document.getElementById('memoryModal').classList.remove('open');
+}
+function initMemory() {
+    memoryMoves = 0;
+    matchedPairs = 0;
+    flippedCards = [];
+    document.getElementById('memoryMoves').innerText = '0';
+    memoryCards = [...memoryIcons, ...memoryIcons].sort(() => Math.random() - 0.5);
+    renderMemory();
+}
+function renderMemory() {
+    const board = document.getElementById('memoryBoard');
+    board.innerHTML = '';
+    memoryCards.forEach((icon, index) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.index = index;
+        card.innerHTML = `<i class="fa-solid ${icon}" style="display:none;"></i><i class="fa-solid fa-question"></i>`;
+        card.onclick = () => flipMemoryCard(card, icon, index);
+        board.appendChild(card);
+    });
+}
+function flipMemoryCard(card, icon, index) {
+    if (flippedCards.length >= 2 || card.classList.contains('flipped')) return;
+    
+    card.classList.add('flipped');
+    card.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    flippedCards.push({ card, icon, index });
+
+    if (flippedCards.length === 2) {
+        memoryMoves++;
+        document.getElementById('memoryMoves').innerText = memoryMoves;
+        const [first, second] = flippedCards;
+        if (first.icon === second.icon) {
+            matchedPairs++;
+            flippedCards = [];
+            if (matchedPairs === memoryIcons.length) {
+                setTimeout(() => alert(`Hoàn thành xuất sắc sau ${memoryMoves} lượt lật!`), 300);
+            }
+        } else {
+            setTimeout(() => {
+                first.card.classList.remove('flipped');
+                first.card.innerHTML = `<i class="fa-solid fa-question"></i>`;
+                second.card.classList.remove('flipped');
+                second.card.innerHTML = `<i class="fa-solid fa-question"></i>`;
+                flippedCards = [];
+            }, 800);
+        }
+    }
+}
+
+// =========================================================
+// GAME 5: FLAPPY BIRD
+// =========================================================
+let bird = { x: 50, y: 150, velocity: 0, gravity: 0.6, jump: -8 };
+let pipes = [];
+let flappyScore = 0;
+let flappyInterval = null;
+
+function openFlappyGame() {
+    document.getElementById('flappyModal').classList.add('open');
+    initFlappy();
+}
+function closeFlappyModal() {
+    document.getElementById('flappyModal').classList.remove('open');
+    clearInterval(flappyInterval);
+}
+function initFlappy() {
+    bird = { x: 50, y: 150, velocity: 0, gravity: 0.6, jump: -8 };
+    pipes = [];
+    flappyScore = 0;
+    document.getElementById('flappyGameOverOverlay').style.display = 'none';
+    clearInterval(flappyInterval);
+    flappyInterval = setInterval(gameLoopFlappy, 20);
+}
+function gameLoopFlappy() {
+    bird.velocity += bird.gravity;
+    bird.y += bird.velocity;
+
+    // Sinh ống chướng ngại vật
+    if (pipes.length === 0 || pipes[pipes.length - 1].x < 200) {
+        let gap = 120;
+        let topHeight = Math.floor(Math.random() * 200) + 30;
+        pipes.push({ x: 360, top: topHeight, bottom: 480 - topHeight - gap, passed: false });
+    }
+
+    pipes.forEach(pipe => pipe.x -= 2);
+
+    // Xóa ống ra khỏi màn hình
+    if (pipes.length > 0 && pipes[0].x < -60) pipes.shift();
+
+    // Kiểm tra va chạm
+    const canvas = document.getElementById('flappyCanvas');
+    if (bird.y > canvas.height || bird.y < 0) return flappyGameOver();
+
+    pipes.forEach(pipe => {
+        if (bird.x + 15 > pipe.x && bird.x - 15 < pipe.x + 50) {
+            if (bird.y - 15 < pipe.top || bird.y + 15 > canvas.height - pipe.bottom) {
+                flappyGameOver();
+            }
+        }
+        if (!pipe.passed && pipe.x < bird.x) {
+            pipe.passed = true;
+            flappyScore++;
+        }
+    });
+
+    drawFlappy();
+}
+function flappyGameOver() {
+    clearInterval(flappyInterval);
+    document.getElementById('flappyFinalScore').innerText = flappyScore;
+    document.getElementById('flappyGameOverOverlay').style.display = 'flex';
+}
+function drawFlappy() {
+    const canvas = document.getElementById('flappyCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ phông nền bầu trời
+    ctx.fillStyle = '#70c5ce';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ ống
+    ctx.fillStyle = '#22c55e';
+    pipes.forEach(pipe => {
+        ctx.fillRect(pipe.x, 0, 50, pipe.top);
+        ctx.fillRect(pipe.x, canvas.height - pipe.bottom, 50, pipe.bottom);
+    });
+
+    // Vẽ chú chim
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath();
+    ctx.arc(bird.x, bird.y, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // In điểm
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 24px Roboto';
+    ctx.fillText(`Điểm: ${flappyScore}`, 20, 40);
+}
+
+// Bắt phím Space để bay
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('flappyModal');
+    if (modal && modal.classList.contains('open') && e.code === 'Space') {
+        e.preventDefault();
+        bird.velocity = bird.jump;
+    }
+});
+// =========================================================
+// GAME 6: ĐUA XE SIÊU TỐC
+// =========================================================
+let carPlayer = { x: 150, y: 380, w: 40, h: 70 };
+let carEnemies = [];
+let carScore = 0;
+let carInterval = null;
+
+function openCarGame() {
+    document.getElementById('carModal').classList.add('open');
+    initCar();
+}
+function closeCarModal() {
+    document.getElementById('carModal').classList.remove('open');
+    clearInterval(carInterval);
+}
+function initCar() {
+    carPlayer.x = 160;
+    carEnemies = [];
+    carScore = 0;
+    document.getElementById('carGameOverOverlay').style.display = 'none';
+    clearInterval(carInterval);
+    carInterval = setInterval(gameLoopCar, 20);
+}
+function gameLoopCar() {
+    // Sinh xe cản đường
+    if (Math.random() < 0.03) {
+        let laneX = Math.floor(Math.random() * 3) * 100 + 40;
+        carEnemies.push({ x: laneX, y: -80, w: 40, h: 70, speed: Math.random() * 2 + 4 });
+    }
+
+    carEnemies.forEach(enemy => enemy.y += enemy.speed);
+
+    // Kiểm tra đâm xe
+    for (let enemy of carEnemies) {
+        if (carPlayer.x < enemy.x + enemy.w &&
+            carPlayer.x + carPlayer.w > enemy.x &&
+            carPlayer.y < enemy.y + enemy.h &&
+            carPlayer.y + carPlayer.h > enemy.y) {
+            clearInterval(carInterval);
+            document.getElementById('carFinalScore').innerText = carScore;
+            document.getElementById('carGameOverOverlay').style.display = 'flex';
+            return;
+        }
+    }
+
+    // Xóa xe đi quá màn hình và cộng điểm
+    if (carEnemies.length > 0 && carEnemies[0].y > 480) {
+        carEnemies.shift();
+        carScore += 10;
+    }
+
+    drawCar();
+}
+function drawCar() {
+    const canvas = document.getElementById('carCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ đường đua
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#ffffff';
+    ctx.setLineDash([20, 20]);
+    ctx.beginPath();
+    ctx.moveTo(120, 0); ctx.lineTo(120, 480);
+    ctx.moveTo(240, 0); ctx.lineTo(240, 480);
+    ctx.stroke();
+
+    // Vẽ xe người chơi
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(carPlayer.x, carPlayer.y, carPlayer.w, carPlayer.h);
+
+    // Vẽ xe cản đường
+    ctx.fillStyle = '#ef4444';
+    carEnemies.forEach(e => ctx.fillRect(e.x, e.y, e.w, e.h));
+
+    // Điểm
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 20px Roboto';
+    ctx.fillText(`Điểm: ${carScore}`, 20, 35);
+}
+
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('carModal');
+    if (modal && modal.classList.contains('open')) {
+        if (e.key === 'ArrowLeft' && carPlayer.x > 30) carPlayer.x -= 40;
+        if (e.key === 'ArrowRight' && carPlayer.x < 290) carPlayer.x += 40;
+    }
+});
+
+// =========================================================
+// GAME 7: HỨNG TÁO
+// =========================================================
+let basket = { x: 140, y: 430, w: 80, h: 20 };
+let apples = [];
+let catchScore = 0;
+let catchLives = 3;
+let catchInterval = null;
+
+function openCatchGame() {
+    document.getElementById('catchModal').classList.add('open');
+    initCatch();
+}
+function closeCatchModal() {
+    document.getElementById('catchModal').classList.remove('open');
+    clearInterval(catchInterval);
+}
+function initCatch() {
+    basket.x = 140;
+    apples = [];
+    catchScore = 0;
+    catchLives = 3;
+    document.getElementById('catchGameOverOverlay').style.display = 'none';
+    clearInterval(catchInterval);
+    catchInterval = setInterval(gameLoopCatch, 20);
+}
+function gameLoopCatch() {
+    if (Math.random() < 0.03) {
+        apples.push({ x: Math.random() * 320 + 10, y: -20, r: 12, speed: Math.random() * 2 + 3 });
+    }
+
+    apples.forEach(apple => apple.y += apple.speed);
+
+    // Kiểm tra hứng được táo
+    for (let i = apples.length - 1; i >= 0; i--) {
+        let a = apples[i];
+        if (a.y + a.r >= basket.y && a.x >= basket.x && a.x <= basket.x + basket.w) {
+            catchScore += 5;
+            apples.splice(i, 1);
+        } else if (a.y > 480) {
+            catchLives--;
+            apples.splice(i, 1);
+            if (catchLives <= 0) {
+                clearInterval(catchInterval);
+                document.getElementById('catchFinalScore').innerText = catchScore;
+                document.getElementById('catchGameOverOverlay').style.display = 'flex';
+                return;
+            }
+        }
+    }
+
+    drawCatch();
+}
+function drawCatch() {
+    const canvas = document.getElementById('catchCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ giỏ hứng
+    ctx.fillStyle = '#eab308';
+    ctx.fillRect(basket.x, basket.y, basket.w, basket.h);
+
+    // Vẽ quả táo
+    ctx.fillStyle = '#ef4444';
+    apples.forEach(a => {
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    // Vẽ thông tin điểm & mạng
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 18px Roboto';
+    ctx.fillText(`Táo: ${catchScore}`, 20, 30);
+    ctx.fillText(`Mạng còn: ${'❤️'.repeat(catchLives)}`, 200, 30);
+}
+
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('catchModal');
+    if (modal && modal.classList.contains('open')) {
+        if (e.key === 'ArrowLeft' && basket.x > 0) basket.x -= 30;
+        if (e.key === 'ArrowRight' && basket.x < 280) basket.x += 30;
+    }
+});
+
+// =========================================================
+// GAME 8: BẮN MỤC TIÊU TỐC ĐỘ
+// =========================================================
+let targetScore = 0;
+let targetTime = 30;
+let targetTimerInterval = null;
+
+function openTargetGame() {
+    document.getElementById('targetModal').classList.add('open');
+    initTarget();
+}
+function closeTargetModal() {
+    document.getElementById('targetModal').classList.remove('open');
+    clearInterval(targetTimerInterval);
+}
+function initTarget() {
+    targetScore = 0;
+    targetTime = 30;
+    document.getElementById('targetScore').innerText = '0';
+    document.getElementById('targetTimer').innerText = '30';
+    
+    clearInterval(targetTimerInterval);
+    targetTimerInterval = setInterval(() => {
+        targetTime--;
+        document.getElementById('targetTimer').innerText = targetTime;
+        if (targetTime <= 0) {
+            clearInterval(targetTimerInterval);
+            alert(`Hết giờ! Tổng điểm bắn trúng của bạn: ${targetScore}`);
+        }
+    }, 1000);
+
+    spawnTargetCircle();
+}
+function spawnTargetCircle() {
+    const board = document.getElementById('targetBoard');
+    if (!board) return;
+    board.innerHTML = '';
+
+    if (targetTime <= 0) return;
+
+    const circle = document.createElement('div');
+    const size = Math.floor(Math.random() * 30) + 30; // 30px - 60px
+    const x = Math.floor(Math.random() * (board.clientWidth - size));
+    const y = Math.floor(Math.random() * (board.clientHeight - size));
+
+    circle.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        left: ${x}px;
+        top: ${y}px;
+        background: #ef4444;
+        border: 4px solid #fca5a5;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.1s;
+    `;
+
+    circle.onclick = () => {
+        targetScore += 10;
+        document.getElementById('targetScore').innerText = targetScore;
+        spawnTargetCircle();
+    };
+
+    board.appendChild(circle);
+}
