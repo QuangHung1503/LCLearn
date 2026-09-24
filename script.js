@@ -188,18 +188,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modalOverlay) modalOverlay.addEventListener("click", closeModal);
 
     if (loginForm) {
-        loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const emailInput = document.getElementById("loginEmail");
-            const email = emailInput ? emailInput.value : "user";
-            const username = email.split('@')[0];
-            
-            localStorage.setItem("userLoggedIn", username);
-            checkUserLogin();
-            closeModal();
-            alert("Đăng nhập thành công! Chào mừng " + username);
-        });
-    }
+    loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        
+        // Lấy tên người dùng nhập vào
+        const usernameInput = document.getElementById('loginUsername');
+        const username = (usernameInput && usernameInput.value.trim()) ? usernameInput.value.trim() : "Học viên";
+
+        // Lưu tên người dùng vào localStorage
+        localStorage.setItem("userLoggedIn", username);
+
+        // Cập nhật lại thanh Nav giao diện người dùng
+        checkUserLogin();
+        
+        // Đóng modal đăng nhập
+        closeModal();
+    });
+}
 
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
@@ -214,24 +219,113 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function openProfileModal() {
+        const profileModal = document.getElementById("profileModal");
+        const editNameInput = document.getElementById("editName");
+        const avatarPreview = document.getElementById("avatarPreview");
+        
+        const currentName = localStorage.getItem("userLoggedIn") || "";
+        const currentAvatar = localStorage.getItem("userAvatar") || "";
+
+        if (editNameInput) editNameInput.value = currentName;
+        
+        if (avatarPreview) {
+            if (currentAvatar) {
+                avatarPreview.innerHTML = `<img src="${currentAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+            } else {
+                avatarPreview.innerText = currentName ? currentName.charAt(0).toUpperCase() : "A";
+            }
+        }
+
+        if (profileModal) profileModal.classList.add("open");
+    }
+
+    // Hàm đóng Modal Profile
+    function closeProfileModal() {
+        const profileModal = document.getElementById("profileModal");
+        if (profileModal) profileModal.classList.remove("open");
+    }
+
+    // Bắt sự kiện bấm nút đóng hoặc overlay của Profile Modal
+    const profileModalClose = document.querySelector("#profileModal .modal-close");
+    const profileModalOverlay = document.querySelector("#profileModal .modal-overlay");
+    if (profileModalClose) profileModalClose.addEventListener("click", closeProfileModal);
+    if (profileModalOverlay) profileModalOverlay.addEventListener("click", closeProfileModal);
+
     function checkUserLogin() {
-        const savedUser = localStorage.getItem("userLoggedIn");
-        if (savedUser && navActions) {
-            navActions.innerHTML = `
-                <div class="user-profile-nav">
-                    <div class="user-avatar">${savedUser.charAt(0).toUpperCase()}</div>
-                    <span>${savedUser}</span>
+    const savedUser = localStorage.getItem("userLoggedIn");
+    const savedAvatar = localStorage.getItem("userAvatar");
+    
+    if (savedUser && navActions) {
+        const avatarContent = savedAvatar 
+            ? `<img src="${savedAvatar}" class="user-avatar-img">` 
+            : savedUser.charAt(0).toUpperCase();
+
+        // Kiểm tra trạng thái dark mode hiện tại để hiển thị icon tương ứng
+        const isDark = document.body.classList.contains('dark-mode');
+        const themeIconClass = isDark ? 'fa-sun' : 'fa-moon';
+
+        navActions.innerHTML = `
+            <button id="themeToggleBtn" class="theme-toggle-btn" title="Chuyển chế độ Sáng/Tối">
+                <i class="fa-solid ${themeIconClass}"></i>
+            </button>
+            <div class="user-dropdown-wrapper">
+                <div class="user-profile-nav" id="userMenuBtn">
+                    <div class="user-avatar" id="navUserAvatar">${avatarContent}</div>
+                    <span class="user-name-text">${savedUser}</span>
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
                 </div>
-                <button class="btn btn-outline btn-sm" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
-            `;
+
+                <div class="user-dropdown-menu" id="userDropdown">
+                    <div class="dropdown-header">
+                        <strong>${savedUser}</strong>
+                        <small>Học viên LCLearn</small>
+                    </div>
+                    <hr class="dropdown-divider">
+                    <a href="javascript:void(0)" class="dropdown-item" id="btnEditProfile">
+                        <i class="fa-solid fa-user-pen"></i> Chỉnh sửa hồ sơ
+                    </a>
+                    <a href="javascript:void(0)" class="dropdown-item" id="btnChangeAvatar">
+                        <i class="fa-solid fa-image"></i> Đổi ảnh đại diện
+                    </a>
+                    <a href="#ranking" class="dropdown-item">
+                        <i class="fa-solid fa-trophy"></i> Thành tích của tôi
+                    </a>
+                    <hr class="dropdown-divider">
+                    <a href="javascript:void(0)" class="dropdown-item logout-item" id="btnLogout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
+        `;
+
+            const userMenuBtn = document.getElementById("userMenuBtn");
+            const userDropdown = document.getElementById("userDropdown");
+
+            userMenuBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle("show");
+            });
+
+            document.addEventListener("click", () => {
+                if (userDropdown) userDropdown.classList.remove("show");
+            });
 
             const btnLogout = document.getElementById("btnLogout");
             if (btnLogout) {
                 btnLogout.addEventListener("click", () => {
-                    localStorage.removeItem("userLoggedIn");
+                    // Chỉ xóa tên đăng nhập hiện tại nếu muốn bắt đăng nhập lại, 
+                    // nhưng nếu muốn giữ profile trên máy tính này thì chỉ cần load lại trang:
+                    localStorage.removeItem("userLoggedIn"); 
                     location.reload();
                 });
             }
+
+            const btnEditProfile = document.getElementById("btnEditProfile");
+            const btnChangeAvatar = document.getElementById("btnChangeAvatar");
+
+            if (btnEditProfile) btnEditProfile.addEventListener("click", openProfileModal);
+            if (btnChangeAvatar) btnChangeAvatar.addEventListener("click", openProfileModal);
         }
     }
 
@@ -272,7 +366,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (lessonTitle) lessonTitle.innerText = firstLesson.title;
         }
 
-        // Sự kiện click chuyển bài học
         document.querySelectorAll(".lesson-link").forEach(link => {
             link.addEventListener("click", function(e) {
                 e.preventDefault();
@@ -339,4 +432,94 @@ document.addEventListener("DOMContentLoaded", () => {
             return "Cảm ơn câu hỏi của bạn. Ban quản trị sẽ sớm hồi đáp chi tiết hơn qua email!";
         }
     }
+
+    // 8. Xử lý tải ảnh và Lưu hồ sơ
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const profileForm = document.getElementById("profileForm");
+    let uploadedAvatarBase64 = localStorage.getItem("userAvatar") || "";
+
+    if (avatarInput) {
+        avatarInput.addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    uploadedAvatarBase64 = evt.target.result;
+                    if (avatarPreview) {
+                        avatarPreview.innerHTML = `<img src="${uploadedAvatarBase64}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    if (profileForm) {
+        profileForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const editNameInput = document.getElementById("editName");
+            const newName = editNameInput ? editNameInput.value.trim() : "";
+
+            if (newName) {
+                // Lưu tên mới vào localStorage
+                localStorage.setItem("userLoggedIn", newName);
+                localStorage.setItem("userSavedName", newName);
+            }
+            if (uploadedAvatarBase64) {
+                localStorage.setItem("userAvatar", uploadedAvatarBase64);
+            }
+
+            // Cập nhật lại giao diện Nav ngay lập tức
+            checkUserLogin();
+
+            // Đóng modal profile
+            closeProfileModal();
+
+            alert("Cập nhật hồ sơ thành công!");
+        });
+    }
+    // Xử lý bật/tắt Chế độ Sáng / Tối (Dark Mode)
+    // Function cập nhật giao diện và icon theo trạng thái theme
+    function setTheme(isDark) {
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('theme', 'light');
+        }
+        
+        // Cập nhật icon trên tất cả các nút đổi theme (nếu có)
+        const toggleBtns = document.querySelectorAll('#themeToggle, #themeToggleBtn');
+        toggleBtns.forEach(btn => {
+            const icon = btn.querySelector('i');
+            if (icon) {
+                if (isDark) {
+                    icon.className = 'fa-solid fa-sun';
+                } else {
+                    icon.className = 'fa-solid fa-moon';
+                }
+            }
+        });
+    }
+
+    // Khởi tạo Theme khi tải trang
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        setTheme(savedTheme === 'dark');
+    }
+
+    // Gọi khởi tạo ngay khi tải trang
+    initTheme();
+
+    // Lắng nghe sự kiện click trên toàn document (Event Delegation)
+    // Cách này giúp nút bấm vẫn hoạt động ngay cả khi navActions bị thay đổi HTML sau khi đăng nhập
+    document.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('#themeToggle, #themeToggleBtn');
+        if (toggleBtn) {
+            const isCurrentlyDark = document.body.classList.contains('dark-mode');
+            setTheme(!isCurrentlyDark);
+        }
+    });
 });

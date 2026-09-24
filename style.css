@@ -1259,3 +1259,277 @@ ul {
     font-weight: 800;
     color: #38bdf8;
 }
+
+
+/* USER DROPDOWN MENU STYLES */
+.user-dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.user-profile-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-profile-nav:hover {
+    background: #edf2f7;
+    border-color: #cbd5e1;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.user-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-name-text {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
+.dropdown-arrow {
+    font-size: 0.75rem;
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+/* Dropdown Menu Container */
+.user-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid #e2e8f0;
+    padding: 8px 0;
+    display: none;
+    z-index: 1000;
+}
+
+.user-dropdown-menu.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.dropdown-header {
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-header strong {
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.dropdown-header small {
+    color: #64748b;
+}
+
+.dropdown-divider {
+    border: 0;
+    border-top: 1px solid #f1f5f9;
+    margin: 6px 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: #f8fafc;
+    color: #2563eb;
+}
+
+.dropdown-item.logout-item:hover {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+/* Avatar Upload Preview in Modal */
+.avatar-upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.avatar-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #e2e8f0;
+    overflow: hidden;
+}
+
+
+/* Nút bấm đổi Chế độ Sáng/Tối */
+.theme-toggle-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-color, #333);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: background 0.3s, color 0.3s;
+    margin-right: 10px;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   DARK MODE HOÀN CHỈNH (PHỦ KÍN TOÀN BỘ GIAO DIỆN)
+   ========================================================= */
+
+/* 1. Nền tổng thể và màu chữ */
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* 2. Đổi nền các khối lớn: Navbar, Hero, Section, Footer */
+body.dark-mode .navbar,
+body.dark-mode .hero,
+body.dark-mode .practice-section,
+body.dark-mode .ranking-section,
+body.dark-mode .footer {
+    background: #181818 !important;
+    color: #e0e0e0 !important;
+}
+
+/* 3. Đổi nền Card, Modal, Chatbot, Sidebar, Dropdown Menu */
+body.dark-mode .course-card,
+body.dark-mode .practice-item,
+body.dark-mode .podium-card,
+body.dark-mode .ranking-list-card,
+body.dark-mode .modal-content,
+body.dark-mode .user-dropdown-menu,
+body.dark-mode .chat-box,
+body.dark-mode .chat-input-area,
+body.dark-mode .sidebar-playlist,
+body.dark-mode .doc-body {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+    border-color: #333333 !important;
+}
+
+/* 4. Tùy chỉnh các nút bấm & Tab điều hướng */
+body.dark-mode .tab-btn,
+body.dark-mode .rank-tab-btn,
+body.dark-mode .user-profile-nav {
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+    border-color: #444444 !important;
+}
+
+body.dark-mode .tab-btn.active,
+body.dark-mode .rank-tab-btn.active {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+/* 5. Tùy chỉnh danh sách bài học (Playlist Course Detail) */
+body.dark-mode .chapter-title {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .lesson-item a {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .lesson-item:hover a,
+body.dark-mode .lesson-item.active a {
+    background-color: rgba(0, 102, 255, 0.2) !important;
+    color: #64b5f6 !important;
+}
+
+/* 6. Ô nhập liệu (Input, Textarea) & Chat Messages */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+}
+
+body.dark-mode .chat-messages {
+    background-color: #121212 !important;
+}
+
+body.dark-mode .message.bot {
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+}
+
+/* 7. Toàn bộ chữ, tiêu đề, icon */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode h5, 
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode strong,
+body.dark-mode .logo,
+body.dark-mode .nav-link,
+body.dark-mode .user-fullname,
+body.dark-mode .user-name-text {
+    color: #e0e0e0 !important;
+}
+
+/* 8. Nút đổi Theme Icon */
+body.dark-mode .theme-toggle-btn {
+    color: #f1c40f !important;
+}
+
+/* 9. Đường kẻ phân cách */
+body.dark-mode hr,
+body.dark-mode .dropdown-divider {
+    border-color: #333333 !important;
+}
