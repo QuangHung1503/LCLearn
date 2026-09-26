@@ -1309,48 +1309,92 @@ function spawnTargetCircle() {
     board.appendChild(circle);
 }
 
+// ==================== POKEMON DATASET ====================
+const POKEMON_DATASET = {
+    pikachu: {
+        speciesName: "Pikachu",
+        stages: [
+            { level: 1, name: "Pichu Coder", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/172.gif", quotes: ["Pika pika!", "Em sẵn sàng học code!"] },
+            { level: 2, name: "Pikachu Dev", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif", quotes: ["Pikachu! Bug ở đâu?", "⚡ Chạy code cực nhanh!"] },
+            { level: 3, name: "Raichu Senior", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif", quotes: ["Senior rồi nhé!", "Mọi thuật toán đều là chuyện nhỏ."] },
+            { level: 4, name: "Mega Raichu X", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/26.gif", quotes: ["Sức mạnh điện năng bùng nổ!⚡"] },
+            { level: 4, name: "Mega Raichu Y", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif", quotes: ["Trí tuệ tối thượng, tối ưu thuật toán!🧠"] }
+        ]
+    },
+    charmander: {
+        speciesName: "Charmander",
+        stages: [
+            { level: 1, name: "Charmander Junior", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/4.gif", quotes: ["Char! Chữa bug nhiệt tình!", "Lửa nhiệt huyết code! 🔥"] },
+            { level: 2, name: "Charmeleon Mid", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/5.gif", quotes: ["Sức nóng lập trình tăng cao!"] },
+            { level: 3, name: "Charizard Lead", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif", quotes: ["Cân mọi dự án lớn! 🔥"] },
+            { level: 4, name: "Mega Charizard X", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/6.gif", quotes: ["Ngọn lửa rồng xanh bất diệt! 🐉"] },
+            { level: 4, name: "Mega Charizard Y", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif", quotes: ["Bay cao cùng công nghệ! ✈️"] }
+        ]
+    },
+    bulbasaur: {
+        speciesName: "Bulbasaur",
+        stages: [
+            { level: 1, name: "Bulbasaur Intern", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif", quotes: ["Bulba! Code bền vững!", "Ươm mầm tài năng 🌱"] },
+            { level: 2, name: "Ivysaur Coder", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/2.gif", quotes: ["Kiến thức đang lớn dần!"] },
+            { level: 3, name: "Venusaur Architect", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/3.gif", quotes: ["Cấu trúc hệ thống vững chắc! 🌿"] },
+            { level: 4, name: "Mega Venusaur X", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/3.gif", quotes: ["Sức mạnh thiên nhiên tối thượng! 🌺"] },
+            { level: 4, name: "Mega Venusaur Y", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/3.gif", quotes: ["Tối ưu hóa xanh 100%! 🍃"] }
+        ]
+    },
+    squirtle: {
+        speciesName: "Squirtle",
+        stages: [
+            { level: 1, name: "Squirtle Tester", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/7.gif", quotes: ["Squirtle! Clean code!", "Xịt sạch mọi bug! 💧"] },
+            { level: 2, name: "Wartortle QA", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/8.gif", quotes: ["Test case mượt mà!"] },
+            { level: 3, name: "Blastoise Manager", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/9.gif", quotes: ["Bắn tan deadline! 🌊"] },
+            { level: 4, name: "Mega Blastoise X", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/9.gif", quotes: ["Tháo pháo hạng nặng! 🌊"] },
+            { level: 4, name: "Mega Blastoise Y", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/9.gif", quotes: ["Sức mạnh dòng nước chảy tràn! 💦"] }
+        ]
+    }
+};
 
-// ==================== POKEMON VIRTUAL PET LOGIC ====================
-
-// ==================== POKEMON VIRTUAL PET LOGIC ====================
-
-// Mốc tiến hóa rút gọn: Level 1 -> 2 -> 3 -> 4 (Mega)
-const POKEMON_STAGES = [
-    { level: 1, name: "Pichu Coder", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/172.gif", quotes: ["Pika pika!", "Em sẵn sàng học code!"] },
-    { level: 2, name: "Pikachu Dev", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif", quotes: ["Pikachu! Bug ở đâu?", "⚡ Chạy code cực nhanh!"] },
-    { level: 3, name: "Raichu Senior", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif", quotes: ["Senior rồi nhé!", "Mọi thuật toán đều là chuyện nhỏ."] },
-    
-    // Link ảnh ổn định hơn cho Mega X & Y:
-    { level: 4, name: "Mega Raichu X", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/26.gif", quotes: ["Sức mạnh điện năng bùng nổ!⚡"] },
-    { level: 4, name: "Mega Raichu Y", img: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/26.gif", quotes: ["Trí tuệ tối thượng, tối ưu thuật toán!🧠"] }
-];
-
-// Khai báo dữ liệu Pet
+// Dữ liệu Pet mặc định
 let petData = JSON.parse(localStorage.getItem('myPet')) || {
+    species: 'pikachu', // Loại Pokémon được chọn
     name: "Pichu Coder",
     level: 1,
     xp: 0,
     maxXp: 100,
     hunger: 80,
     happy: 70,
-    megaForm: null // 'X' hoặc 'Y'
+    megaForm: null
 };
 
-// --- QUẢN LÝ MODAL ---
-function openPetModal() {
-    const modal = document.getElementById('petModal');
-    if (modal) {
-        modal.classList.add('open');
-        updatePokemonUI();
+// --- ĐỔI LOẠI POKÉMON ---
+function switchPokemon(speciesKey) {
+    if (!POKEMON_DATASET[speciesKey]) return;
+    
+    petData.species = speciesKey;
+    petData.megaForm = null; // Reset dạng Mega khi chuyển loài
+    
+    speakRandomQuote(`Đã chọn Pokémon mới: ${POKEMON_DATASET[speciesKey].speciesName}! 🎉`);
+    updatePokemonUI();
+}
+
+// Lấy thông tin Stage hiện tại
+function getCurrentStage() {
+    const currentDataset = POKEMON_DATASET[petData.species] || POKEMON_DATASET.pikachu;
+    const stages = currentDataset.stages;
+
+    if (petData.level >= 4 && petData.megaForm === 'X') {
+        return stages[3];
+    } else if (petData.level >= 4 && petData.megaForm === 'Y') {
+        return stages[4];
+    } else if (petData.level >= 3) {
+        return stages[2];
+    } else if (petData.level >= 2) {
+        return stages[1];
+    } else {
+        return stages[0];
     }
 }
 
-function closePetModal() {
-    const modal = document.getElementById('petModal');
-    if (modal) modal.classList.remove('open');
-}
-
-// --- HÀNH ĐỘNG PET ---
+// --- HÀNH ĐỘNG CỦA PET ---
 function feedPet() {
     petData.hunger = Math.min(100, petData.hunger + 25);
     petData.happy = Math.min(100, petData.happy + 5);
@@ -1367,7 +1411,7 @@ function playWithPet() {
     petData.happy = Math.min(100, petData.happy + 30);
     petData.hunger = Math.max(0, petData.hunger - 15);
     triggerPetAnimation('translateY(-20px) scale(1.1)');
-    speakRandomQuote("Vui quá! Pika pikaaa! ⚡");
+    speakRandomQuote("Vui quá đi thôi! ✨");
     updatePokemonUI();
 }
 
@@ -1386,12 +1430,11 @@ function trainPet() {
     updatePokemonUI();
 }
 
-// Kiểm tra Lên Cấp
 function checkEvolution() {
     if (petData.xp >= petData.maxXp) {
         petData.level += 1;
         petData.xp = petData.xp - petData.maxXp;
-        petData.maxXp = Math.floor(petData.maxXp * 1.2); // Tăng mốc XP vừa phải
+        petData.maxXp = Math.floor(petData.maxXp * 1.2);
 
         const imgEl = document.getElementById('pokemonImg');
         if (imgEl) imgEl.classList.add('evolving');
@@ -1407,18 +1450,14 @@ function checkEvolution() {
     }
 }
 
-// Chọn dạng Tiến Hóa Mega
 function chooseMega(form) {
-    petData.megaForm = form; // 'X' hoặc 'Y'
+    petData.megaForm = form;
     
     const imgEl = document.getElementById('pokemonImg');
     if (imgEl) imgEl.classList.add('evolving');
 
-    if (form === 'X') {
-        speakRandomQuote("⚡ Mega Raichu X xuất chiến!");
-    } else {
-        speakRandomQuote("🧠 Mega Raichu Y xuất chiến!");
-    }
+    const stage = getCurrentStage();
+    speakRandomQuote(`✨ Tiến hóa thành ${stage.name}!`);
     
     setTimeout(() => {
         if (imgEl) imgEl.classList.remove('evolving');
@@ -1449,26 +1488,16 @@ function speakRandomQuote(customText = null) {
     }, 150);
 }
 
-// Lấy thông tin cấp độ hiện tại (Cấp 4 là chọn Mega)
-function getCurrentStage() {
-    if (petData.level >= 4 && petData.megaForm === 'X') {
-        return POKEMON_STAGES[3]; // Mega X
-    } else if (petData.level >= 4 && petData.megaForm === 'Y') {
-        return POKEMON_STAGES[4]; // Mega Y
-    } else if (petData.level >= 3) {
-        return POKEMON_STAGES[2]; // Raichu
-    } else if (petData.level >= 2) {
-        return POKEMON_STAGES[1]; // Pikachu
-    } else {
-        return POKEMON_STAGES[0]; // Pichu
-    }
-}
-
-// Cập nhật giao diện
+// Cập nhật giao diện UI
 function updatePokemonUI() {
+    if (!petData.species || !POKEMON_DATASET[petData.species]) {
+        petData.species = 'pikachu';
+    }
+
+    const currentDataset = POKEMON_DATASET[petData.species];
     const currentStage = getCurrentStage();
 
-    // 1. Chỉ số
+    // 1. Chỉ số Bar & Values
     const hungerBar = document.getElementById("hungerBar");
     const happyBar = document.getElementById("happyBar");
     const xpBar = document.getElementById("xpBar");
@@ -1485,7 +1514,7 @@ function updatePokemonUI() {
     if (happyVal) happyVal.innerText = petData.happy + "%";
     if (xpVal) xpVal.innerText = `${petData.xp}/${petData.maxXp} XP`;
 
-    // 2. Hình ảnh & Tên
+    // 2. Hình ảnh, Tên và Cấp độ
     const imgEl = document.getElementById('pokemonImg');
     const nameEl = document.getElementById('petName');
     const badgeEl = document.getElementById('petLevelBadge');
@@ -1493,25 +1522,46 @@ function updatePokemonUI() {
     if (imgEl && !imgEl.classList.contains('evolving')) {
         imgEl.src = currentStage.img;
     }
-    if (nameEl) {
-        nameEl.innerText = currentStage.name;
+    if (nameEl) nameEl.innerText = currentStage.name;
+    if (badgeEl) badgeEl.innerText = `Lv.${petData.level} - ${currentStage.name}`;
+
+    // 3. Khung chọn Tiến Hóa Mega (Kiểm tra đúng Level >= 4)
+    const megaChoiceBox = document.getElementById("megaChoiceBox");
+    const btnMegaX = document.getElementById("btnMegaX");
+    const btnMegaY = document.getElementById("btnMegaY");
+
+    // Đổi tên nút Mega theo loài đang chọn (Ví dụ: Mega Charizard X / Mega Raichu X)
+    if (btnMegaX && currentDataset.stages[3]) {
+        btnMegaX.innerText = `⚡ ${currentDataset.stages[3].name}`;
     }
-    if (badgeEl) {
-        badgeEl.innerText = `Lv.${petData.level} - ${currentStage.name}`;
+    if (btnMegaY && currentDataset.stages[4]) {
+        btnMegaY.innerText = `🧠 ${currentDataset.stages[4].name}`;
     }
 
-    // 3. Khung chọn Mega (Hiện khi Lv >= 4 VÀ chưa chọn form)
-    const megaChoiceBox = document.getElementById("megaChoiceBox");
+    // Hiển thị khung chọn Mega khi Level >= 4 VÀ chưa chọn dạng Mega
     if (megaChoiceBox) {
         if (petData.level >= 4 && !petData.megaForm) {
-            megaChoiceBox.style.display = "flex";
+            megaChoiceBox.style.display = "block";
         } else {
             megaChoiceBox.style.display = "none";
         }
     }
 
-    // 4. Lưu LocalStorage
+    // 4. Lưu dữ liệu
     localStorage.setItem('myPet', JSON.stringify(petData));
+}
+
+function openPetModal() {
+    const modal = document.getElementById('petModal');
+    if (modal) {
+        modal.classList.add('open');
+        updatePokemonUI();
+    }
+}
+
+function closePetModal() {
+    const modal = document.getElementById('petModal');
+    if (modal) modal.classList.remove('open');
 }
 
 document.addEventListener("DOMContentLoaded", () => {

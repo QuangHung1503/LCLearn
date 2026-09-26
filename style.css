@@ -1826,3 +1826,33 @@ body.dark-mode .dropdown-divider {
     0% { border-color: #ffd700; }
     100% { border-color: #ef4444; }
 }
+.pet-selector-container {
+    margin-bottom: 12px;
+    text-align: center;
+}
+.selector-title {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #a0aec0;
+    margin-bottom: 6px;
+}
+.pokemon-select-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.btn-select-pokemon {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-select-pokemon:hover {
+    background: #3182ce;
+    border-color: #3182ce;
+}

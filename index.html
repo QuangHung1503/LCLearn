@@ -852,6 +852,15 @@
 <div class="modal" id="petModal">
     <div class="modal-overlay" onclick="closePetModal()"></div>
     <div class="modal-content pet-modal-card">
+        <div class="pet-selector-container">
+            <p class="selector-title">🎮 Chọn Pokémon Đồng Hành:</p>
+            <div class="pokemon-select-buttons">
+                <button class="btn-select-pokemon" onclick="switchPokemon('pikachu')">⚡ Pikachu</button>
+                <button class="btn-select-pokemon" onclick="switchPokemon('charmander')">🔥 Charmander</button>
+                <button class="btn-select-pokemon" onclick="switchPokemon('bulbasaur')">🌿 Bulbasaur</button>
+                <button class="btn-select-pokemon" onclick="switchPokemon('squirtle')">💧 Squirtle</button>
+            </div>
+        </div>
         <button class="modal-close" onclick="closePetModal()">&times;</button>
         
         <div class="pet-header">
@@ -909,15 +918,12 @@
             </div>
         </div>
         <!-- KHU VỰC CHỌN TIẾN HÓA MEGA (Tự động ẩn/hiện khi đạt Lv.15) -->
+        <!-- Bảng chọn Mega Tiến Hóa -->
         <div id="megaChoiceBox" class="mega-choice-container" style="display: none;">
-            <p class="mega-title">⚡ ĐẠT CẤP 15: CHỌN HƯỚNG TIẾN HÓA MEGA ⚡</p>
+            <p class="mega-title">⚡ CẤP 4: CHỌN HƯỚNG TIẾN HÓA MEGA ⚡</p>
             <div class="mega-buttons">
-                <button class="btn-mega mega-x" onclick="chooseMega('X')">
-                    <i class="fa-solid fa-bolt"></i> Mega Raichu X
-                </button>
-                <button class="btn-mega mega-y" onclick="chooseMega('Y')">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Mega Raichu Y
-                </button>
+                <button id="btnMegaX" class="btn-mega mega-x" onclick="chooseMega('X')">⚡ Mega Form X</button>
+                <button id="btnMegaY" class="btn-mega mega-y" onclick="chooseMega('Y')">🧠 Mega Form Y</button>
             </div>
         </div>
         <!-- Các nút hành động -->
