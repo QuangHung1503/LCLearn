@@ -643,6 +643,7 @@
             </form>
         </div>
     </div>
+    
     <!-- CHATBOT WIDGET -->
     <div class="chatbot-wrapper">
         <button class="chat-toggle-btn" id="chatToggleBtn">
@@ -845,6 +846,92 @@
             <!-- Bóng đỏ sinh ra bằng JS -->
         </div>
         <button onclick="initTarget()" class="btn btn-outline btn-sm" style="margin-top: 15px;"><i class="fa-solid fa-rotate-right"></i> Chơi lượt mới</button>
+    </div>
+</div>
+<!-- PET MODAL (POKEMON EDITION) -->
+<div class="modal" id="petModal">
+    <div class="modal-overlay" onclick="closePetModal()"></div>
+    <div class="modal-content pet-modal-card">
+        <button class="modal-close" onclick="closePetModal()">&times;</button>
+        
+        <div class="pet-header">
+            <span class="pro-badge"><i class="fa-solid fa-bolt"></i> POKÉMON COMPANION</span>
+            <h3 class="title-gradient">Lập Trình Viên Pet</h3>
+        </div>
+
+        <!-- Khung hiển thị Pet chính -->
+        <div class="pokemon-stage">
+            <div class="stage-bg-glow"></div>
+            
+            <!-- Bong bóng hội thoại -->
+            <div class="pet-speech-bubble" id="petSpeech">
+                Pika! Cùng học Python nào Master! ⚡
+            </div>
+
+            <!-- Avatar Sprite Pokemon Động -->
+            <div class="pokemon-avatar-wrapper" id="petAvatarWrapper">
+                <img id="pokemonImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif" alt="Pokemon Pet">
+            </div>
+
+            <div class="pet-identity">
+                <h4 id="petName">Pikachu Coder</h4>
+                <span class="pet-level-badge" id="petLevelBadge">Lv.1 - Tập Sự</span>
+            </div>
+
+            <!-- Các thanh chỉ số Status Bars -->
+            <div class="pokemon-stats-group">
+                <!-- Thanh No -->
+                <div class="stat-row">
+                    <div class="stat-label"><i class="fa-solid fa-apple-whole color-hunger"></i> No bụng</div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill fill-hunger" id="hungerBar" style="width: 80%;"></div>
+                    </div>
+                    <span class="stat-val" id="hungerVal">80%</span>
+                </div>
+
+                <!-- Thanh Vui -->
+                <div class="stat-row">
+                    <div class="stat-label"><i class="fa-solid fa-face-smile color-happy"></i> Vui vẻ</div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill fill-happy" id="happyBar" style="width: 70%;"></div>
+                    </div>
+                    <span class="stat-val" id="happyVal">70%</span>
+                </div>
+
+                <!-- Thanh Kinh Nghiệm (XP để Tiến Hóa) -->
+                <div class="stat-row">
+                    <div class="stat-label"><i class="fa-solid fa-wand-magic-sparkles color-xp"></i> Kinh nghiệm</div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill fill-xp" id="xpBar" style="width: 25%;"></div>
+                    </div>
+                    <span class="stat-val" id="xpVal">25/100 XP</span>
+                </div>
+            </div>
+        </div>
+        <!-- KHU VỰC CHỌN TIẾN HÓA MEGA (Tự động ẩn/hiện khi đạt Lv.15) -->
+        <div id="megaChoiceBox" class="mega-choice-container" style="display: none;">
+            <p class="mega-title">⚡ ĐẠT CẤP 15: CHỌN HƯỚNG TIẾN HÓA MEGA ⚡</p>
+            <div class="mega-buttons">
+                <button class="btn-mega mega-x" onclick="chooseMega('X')">
+                    <i class="fa-solid fa-bolt"></i> Mega Raichu X
+                </button>
+                <button class="btn-mega mega-y" onclick="chooseMega('Y')">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Mega Raichu Y
+                </button>
+            </div>
+        </div>
+        <!-- Các nút hành động -->
+        <div class="pet-actions">
+            <button class="btn-pet action-feed" onclick="feedPet()">
+                <i class="fa-solid fa-cookie-bite"></i> Cho Ăn
+            </button>
+            <button class="btn-pet action-play" onclick="playWithPet()">
+                <i class="fa-solid fa-gamepad"></i> Vui Chơi
+            </button>
+            <button class="btn-pet action-code" onclick="trainPet()">
+                <i class="fa-solid fa-code"></i> Luyện Code (+XP)
+            </button>
+        </div>
     </div>
 </div>
 </body>
