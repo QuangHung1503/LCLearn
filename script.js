@@ -1567,3 +1567,181 @@ function closePetModal() {
 document.addEventListener("DOMContentLoaded", () => {
     updatePokemonUI();
 });
+// Bộ câu hỏi đố vui Lập Trình
+const CODE_QUESTIONS = [
+    {
+        q: "Lệnh nào dùng để in ra màn hình trong JavaScript?",
+        options: ["console.log()", "print()", "echo()", "System.out.println()"],
+        answer: 0
+    },
+    {
+        q: "Ký hiệu nào dùng để khai báo biến không thể gán lại trong JS?",
+        options: ["var", "let", "const", "static"],
+        answer: 2
+    },
+    {
+        q: "Trong HTML, thẻ nào dùng để tạo liên kết (link)?",
+        options: ["<link>", "<a>", "<href>", "<url>"],
+        answer: 1
+    },
+    {
+        q: "CSS viết tắt của từ gì?",
+        options: ["Cascading Style Sheets", "Creative Style System", "Computer Style Sheet", "Color Style Sheets"],
+        answer: 0
+    },
+    {
+        q: "Trong Python, làm sao để khai báo một hàm?",
+        options: ["function myFunc()", "def myFunc():", "void myFunc()", "create myFunc()"],
+        answer: 1
+    }
+];
+
+// Hàm bấm nút Luyện Code -> Mở Mini Game Quiz
+function trainPet() {
+    if (petData.hunger < 20) {
+        speakRandomQuote("Em đói quá, không đủ sức suy nghĩ làm bài đâu! 🍎");
+        return;
+    }
+    openQuizModal();
+}
+
+// Mở Modal Quiz và chọn ngẫu nhiên 1 câu hỏi
+function openQuizModal() {
+    const quizModal = document.getElementById("quizModal");
+    const questionEl = document.getElementById("quizQuestion");
+    const optionsEl = document.getElementById("quizOptions");
+
+    // Chọn ngẫu nhiên 1 câu hỏi
+    const randomQ = CODE_QUESTIONS[Math.floor(Math.random() * CODE_QUESTIONS.length)];
+    
+    questionEl.innerText = randomQ.q;
+    optionsEl.innerHTML = "";
+
+    randomQ.options.forEach((optText, index) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-quiz-opt";
+        btn.innerText = optText;
+        btn.onclick = () => handleAnswer(index === randomQ.answer);
+        optionsEl.appendChild(btn);
+    });
+
+    quizModal.style.display = "flex";
+}
+
+// Xử lý khi người dùng chọn đáp án
+function handleAnswer(isCorrect) {
+    closeQuiz();
+
+    if (isCorrect) {
+        petData.xp += 50;
+        petData.happy = Math.min(100, petData.happy + 15);
+        petData.hunger = Math.max(0, petData.hunger - 15);
+        
+        triggerPetAnimation('scale(1.2) rotate(10deg)');
+        speakRandomQuote("Chính xác! Master đỉnh quá! +50 XP 🚀");
+    } else {
+        petData.xp += 10;
+        petData.happy = Math.max(0, petData.happy - 10);
+        petData.hunger = Math.max(0, petData.hunger - 10);
+        
+        triggerPetAnimation('scale(0.9) rotate(-10deg)');
+        speakRandomQuote("Sai mất rồi... Nhưng vẫn cộng +10 XP nỗ lực! 💡");
+    }
+
+    checkEvolution();
+    updatePokemonUI();
+}
+
+function closeQuiz() {
+    const quizModal = document.getElementById("quizModal");
+    if (quizModal) quizModal.style.display = "none";
+}
+// =========================================================
+// LOGIC BỘ LỌC & LÀM BÀI TẬP CODE (PRACTICE SYSTEM)
+// =========================================================
+let currentSelectedLevel = 'all';
+
+function filterLevel(level, btn) {
+    currentSelectedLevel = level;
+    document.querySelectorAll('.p-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterPractice();
+}
+
+function filterPractice() {
+    const searchVal = document.getElementById('practiceSearch').value.toLowerCase().trim();
+    const topicVal = document.getElementById('topicFilter').value;
+    const cards = document.querySelectorAll('.practice-item-card');
+
+    cards.forEach(card => {
+        const cardLevel = card.getAttribute('data-level');
+        const cardTopic = card.getAttribute('data-topic');
+        const cardTitle = card.getAttribute('data-title');
+
+        const matchLevel = (currentSelectedLevel === 'all' || cardLevel === currentSelectedLevel);
+        const matchTopic = (topicVal === 'all' || cardTopic === topicVal);
+        const matchSearch = cardTitle.includes(searchVal);
+
+        if (matchLevel && matchTopic && matchSearch) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// Giả lập Code mẫu mặc định
+const sampleCodeMap = {
+    cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // Viết code của bạn ở đây\n    cout << "Hello World!";\n    return 0;\n}`,
+    python: `# Viết code Python của bạn ở đây\nprint("Hello World!")`,
+    js: `// Viết code JavaScript của bạn ở đây\nconsole.log("Hello World!");`
+};
+
+let currentPracticeXP = 50;
+
+function openPracticeIDE(title, level, xp) {
+    currentPracticeXP = xp;
+    document.getElementById('ideTitle').innerText = title;
+    document.getElementById('ideXpBadge').innerText = `+${xp} XP`;
+    document.getElementById('ideCodeInput').value = sampleCodeMap['cpp'];
+    document.getElementById('ideConsoleOutput').innerHTML = `<p class="text-muted">> Sẵn sàng chạy thử code...</p>`;
+    
+    document.getElementById('practiceModal').classList.add('open');
+}
+
+function closePracticeModal() {
+    document.getElementById('practiceModal').classList.remove('open');
+}
+
+function resetIDECode() {
+    const lang = document.getElementById('ideLang').value;
+    document.getElementById('ideCodeInput').value = sampleCodeMap[lang] || '';
+}
+
+// Bắt sự kiện đổi ngôn ngữ lập trình
+document.getElementById('ideLang')?.addEventListener('change', function() {
+    resetIDECode();
+});
+
+function runPracticeCode() {
+    const consoleBox = document.getElementById('ideConsoleOutput');
+    consoleBox.innerHTML = `<p class="text-muted">> Đang biên dịch và chạy thử...</p>`;
+    
+    setTimeout(() => {
+        consoleBox.innerHTML = `<p class="console-success">> [SUCCESS] Biên dịch thành công!</p>
+        <p style="color: #cbd5e1;">Output: Hello World!</p>`;
+    }, 800);
+}
+
+function submitPracticeCode() {
+    const consoleBox = document.getElementById('ideConsoleOutput');
+    consoleBox.innerHTML = `<p class="text-muted">> Đang chấm bài qua các Testcase...</p>`;
+    
+    setTimeout(() => {
+        consoleBox.innerHTML = `
+            <p class="console-success">> [ACCEPTED] 5/5 Testcases Passed! 🎉</p>
+            <p class="console-success">> Bạn nhận được +${currentPracticeXP} XP!</p>
+        `;
+        alert(`Chúc mừng! Bạn đã giải thành công bài tập và nhận được +${currentPracticeXP} XP!`);
+    }, 1200);
+}

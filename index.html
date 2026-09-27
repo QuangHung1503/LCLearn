@@ -199,53 +199,167 @@
         </div>
     </section>
 
-    <!-- Practice Section -->
-    <section class="section practice-section" id="practice">
-        <div class="container">
-            <div class="section-header">
-                <h2>Hệ Thống Luyện Tập</h2>
-                <p>Thực hành giải bài tập tự động với hơn 5.000+ thử thách lập trình</p>
+    <!-- Practice Section (Upgraded Version) -->
+<section class="section practice-section" id="practice">
+    <div class="container">
+        <div class="section-header">
+            <span class="pro-badge"><i class="fa-solid fa-code"></i> CODE CHALLENGES</span>
+            <h2 class="title-gradient">Hệ Thống Luyện Tập Code</h2>
+            <p>Thực hành giải bài tập tự động với 5.000+ thử thách lập trình chuẩn phỏng vấn</p>
+        </div>
+
+        <!-- Thanh Tìm Kiếm & Bộ Lọc Thông Minh -->
+        <div class="practice-filter-wrapper">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="practiceSearch" placeholder="Tìm kiếm bài tập, thuật toán..." onkeyup="filterPractice()">
+            </div>
+            
+            <div class="filter-group">
+                <div class="level-tabs">
+                    <button class="p-tab-btn active" onclick="filterLevel('all', this)">Tất cả</button>
+                    <button class="p-tab-btn easy-btn" onclick="filterLevel('easy', this)">Dễ</button>
+                    <button class="p-tab-btn medium-btn" onclick="filterLevel('medium', this)">Trung bình</button>
+                    <button class="p-tab-btn hard-btn" onclick="filterLevel('hard', this)">Khó</button>
+                </div>
+
+                <select id="topicFilter" class="topic-select" onchange="filterPractice()">
+                    <option value="all">Tất cả chủ đề</option>
+                    <option value="basic">Toán & Nhập xuất</option>
+                    <option value="string">Xử lý Chuỗi</option>
+                    <option value="dsa">Cấu trúc dữ liệu & Đồ thị</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Danh sách bài tập -->
+        <div class="practice-list" id="practiceList">
+            <!-- Bài 1 -->
+            <div class="practice-item-card" data-level="easy" data-topic="basic" data-title="tính tổng hai số nguyên a và b">
+                <div class="p-card-header">
+                    <div class="p-status completed" title="Đã hoàn thành"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="p-title-group">
+                        <div class="p-tags">
+                            <span class="p-level easy">Dễ</span>
+                            <span class="p-topic">Nhập xuất</span>
+                            <span class="p-xp">+50 XP</span>
+                        </div>
+                        <h4 class="p-title">Tính tổng hai số nguyên A và B</h4>
+                    </div>
+                </div>
+                <p class="p-desc">Cho hai số nguyên A và B. Hãy viết chương trình nhập vào và in ra màn hình giá trị tổng A + B.</p>
+                <div class="p-card-footer">
+                    <div class="p-stats">
+                        <span><i class="fa-solid fa-users"></i> 12.5k người giải</span>
+                        <span><i class="fa-solid fa-chart-pie"></i> Tỷ lệ: 94%</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openPracticeIDE('Tính tổng A + B', 'easy', 50)">
+                        <i class="fa-solid fa-code"></i> Thử sức
+                    </button>
+                </div>
             </div>
 
-            <div class="practice-list">
-                <div class="practice-item">
-                    <div class="practice-info">
-                        <span class="p-level easy">Dễ</span>
-                        <h4>Tính tổng hai số nguyên A và B</h4>
-                        <p>Cho hai số nguyên A và B, hãy viết chương trình in ra tổng A + B.</p>
-                    </div>
-                    <div class="practice-action">
-                        <span class="p-subs"><i class="fa-solid fa-check"></i> 12.5k đã giải</span>
-                        <button class="btn btn-outline btn-sm">Thử sức</button>
-                    </div>
-                </div>
-
-                <div class="practice-item">
-                    <div class="practice-info">
-                        <span class="p-level medium">Trung bình</span>
-                        <h4>Kểm tra Chuỗi Đối Xứng (Palindrome)</h4>
-                        <p>Kiểm tra xem một chuỗi kí tự nhập vào có phải là chuỗi palindrome hay không.</p>
-                    </div>
-                    <div class="practice-action">
-                        <span class="p-subs"><i class="fa-solid fa-check"></i> 8.2k đã giải</span>
-                        <button class="btn btn-outline btn-sm">Thử sức</button>
+            <!-- Bài 2 -->
+            <div class="practice-item-card" data-level="medium" data-topic="string" data-title="kiểm tra chuỗi đối xứng palindrome">
+                <div class="p-card-header">
+                    <div class="p-status pending" title="Chưa giải"><i class="fa-regular fa-circle"></i></div>
+                    <div class="p-title-group">
+                        <div class="p-tags">
+                            <span class="p-level medium">Trung bình</span>
+                            <span class="p-topic">Chuỗi (String)</span>
+                            <span class="p-xp">+100 XP</span>
+                        </div>
+                        <h4 class="p-title">Kiểm tra Chuỗi Đối Xứng (Palindrome)</h4>
                     </div>
                 </div>
+                <p class="p-desc">Kiểm tra xem một chuỗi ký tự nhập vào từ bàn phím có phải là chuỗi đối xứng hay không (không phân biệt hoa thường).</p>
+                <div class="p-card-footer">
+                    <div class="p-stats">
+                        <span><i class="fa-solid fa-users"></i> 8.2k người giải</span>
+                        <span><i class="fa-solid fa-chart-pie"></i> Tỷ lệ: 68%</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openPracticeIDE('Chuỗi Đối Xứng', 'medium', 100)">
+                        <i class="fa-solid fa-code"></i> Thử sức
+                    </button>
+                </div>
+            </div>
 
-                <div class="practice-item">
-                    <div class="practice-info">
-                        <span class="p-level hard">Khó</span>
-                        <h4>Tìm Đường Đi Ngắn Nhất Trên Đồ Thị</h4>
-                        <p>Áp dụng thuật toán Dijkstra để tìm đường đi ngắn nhất giữa hai đỉnh.</p>
+            <!-- Bài 3 -->
+            <div class="practice-item-card" data-level="hard" data-topic="dsa" data-title="tìm đường đi ngắn nhất dijkstra đồ thị">
+                <div class="p-card-header">
+                    <div class="p-status pending" title="Chưa giải"><i class="fa-regular fa-circle"></i></div>
+                    <div class="p-title-group">
+                        <div class="p-tags">
+                            <span class="p-level hard">Khó</span>
+                            <span class="p-topic">Đồ thị (Graph)</span>
+                            <span class="p-xp">+250 XP</span>
+                        </div>
+                        <h4 class="p-title">Tìm Đường Đi Ngắn Nhất Trên Đồ Thị</h4>
                     </div>
-                    <div class="practice-action">
-                        <span class="p-subs"><i class="fa-solid fa-check"></i> 3.1k đã giải</span>
-                        <button class="btn btn-outline btn-sm">Thử sức</button>
+                </div>
+                <p class="p-desc">Cho đồ thị có trọng số dương, áp dụng thuật toán Dijkstra để tìm đường đi ngắn nhất từ đỉnh S tới đỉnh T.</p>
+                <div class="p-card-footer">
+                    <div class="p-stats">
+                        <span><i class="fa-solid fa-users"></i> 3.1k người giải</span>
+                        <span><i class="fa-solid fa-chart-pie"></i> Tỷ lệ: 42%</span>
                     </div>
+                    <button class="btn btn-primary btn-sm" onclick="openPracticeIDE('Dijkstra Đồ Thị', 'hard', 250)">
+                        <i class="fa-solid fa-code"></i> Thử sức
+                    </button>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+    <!-- MODAL LÀM BÀI TẬP CODE (IDE SIMULATION) -->
+    <div class="modal" id="practiceModal">
+        <div class="modal-overlay" onclick="closePracticeModal()"></div>
+        <div class="modal-content practice-ide-modal">
+            <button class="modal-close" onclick="closePracticeModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="ide-header">
+                <div>
+                    <h3 id="ideTitle" class="ide-problem-title">Bài tập Lập trình</h3>
+                    <span class="p-xp" id="ideXpBadge">+50 XP</span>
+                </div>
+                <div class="ide-lang-select">
+                    <label><i class="fa-solid fa-code"></i> Ngôn ngữ:</label>
+                    <select id="ideLang">
+                        <option value="cpp">C++ (GCC 11)</option>
+                        <option value="python">Python 3.10</option>
+                        <option value="js">JavaScript (Node.js)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="ide-body">
+                <!-- Khung viết code -->
+                <div class="code-editor-container">
+                    <div class="editor-bar">
+                        <span><i class="fa-regular fa-file-code"></i> solution.cpp</span>
+                        <button class="btn-reset-code" onclick="resetIDECode()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    </div>
+                    <textarea id="ideCodeInput" class="ide-textarea" spellcheck="false"></textarea>
+                </div>
+
+                <!-- Khung Terminal Kết quả -->
+                <div class="ide-console">
+                    <div class="console-header">
+                        <span><i class="fa-solid fa-terminal"></i> Console Output</span>
+                    </div>
+                    <div id="ideConsoleOutput" class="console-body">
+                        <p class="text-muted">> Sẵn sàng chạy thử code...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ide-footer">
+                <button class="btn btn-outline" onclick="runPracticeCode()"><i class="fa-solid fa-play"></i> Chạy thử (Run)</button>
+                <button class="btn btn-primary" onclick="submitPracticeCode()"><i class="fa-solid fa-paper-plane"></i> Nộp bài (Submit)</button>
+            </div>
+        </div>
+    </div>
     <!-- GAMING SECTION -->
     <section class="section gaming-section" id="gaming">
         <div class="container">
@@ -938,8 +1052,20 @@
                 <i class="fa-solid fa-code"></i> Luyện Code (+XP)
             </button>
         </div>
+        <!-- Modal / Pop-up Mini Game Quiz -->
+        <div id="quizModal" class="quiz-modal" style="display: none;">
+            <div class="quiz-content">
+                <h3>💻 Thách Thức Lập Trình</h3>
+                <p id="quizQuestion">Câu hỏi sẽ hiển thị ở đây?</p>
+                <div id="quizOptions" class="quiz-options">
+                    <!-- Các nút đáp án sẽ được sinh tự động bằng JS -->
+                </div>
+                <button class="btn-close-quiz" onclick="closeQuiz()">Bỏ qua</button>
+            </div>
+        </div>
     </div>
 </div>
+
 </body>
 </html> 
 
