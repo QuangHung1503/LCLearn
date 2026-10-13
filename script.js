@@ -1,4 +1,4 @@
-// KHO DỮ LIỆU CÁC KHÓA HỌC (Đã cập nhật đúng link YouTube theo nội dung)
+// KHO DỮ LIỆU CÁC KHÓA HỌC 
 const coursesData = {
     "cpp": {
         title: "Lập trình C++ Cơ Bản Cho Người Mới Bắt Đầu",
@@ -281,6 +281,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <strong>${savedUser}</strong>
                         <small>Học viên LCLearn</small>
                     </div>
+                    <a href="dashboard.html" class="dropdown-item">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard cá nhân
+                    </a>
                     <hr class="dropdown-divider">
                     <a href="javascript:void(0)" class="dropdown-item" id="btnEditProfile">
                         <i class="fa-solid fa-user-pen"></i> Chỉnh sửa hồ sơ
