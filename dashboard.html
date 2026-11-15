@@ -416,13 +416,15 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // 1. Tải tên người dùng & Pet từ localStorage
-            const savedName = localStorage.getItem("userLoggedIn") || "Học viên";
-            document.getElementById("dashUserName").innerText = savedName;
+            const savedUser = localStorage.getItem("userLoggedIn") || "Học viên";
+            document.getElementById("dashUserName").innerText = savedUser;
 
-            const myPet = JSON.parse(localStorage.getItem("myPet"));
-            if (myPet) {
-                document.getElementById("dashPetLevel").innerText = `Lv. ${myPet.level || 1}`;
-            }
+            // Đọc XP và Streak riêng của user
+            const currentXP = localStorage.getItem(`userXP_${savedUser}`) || localStorage.getItem("userXP") || "450";
+            const currentStreak = localStorage.getItem(`userStreak_${savedUser}`) || localStorage.getItem("userStreak") || "5";
+
+            document.getElementById("dashUserXP").innerText = `${currentXP} XP`;
+            document.getElementById("streakDaysCount").innerText = `${currentStreak} Ngày`;
 
             // 2. Render Biểu Đồ XP (Line Chart)
             const ctxXP = document.getElementById('xpChart').getContext('2d');
