@@ -255,13 +255,17 @@
                 <h1>Xin chào, <span id="dashUserName">Học viên</span> 👋</h1>
                 <p>Chào mừng trở lại! Bạn đã hoàn thành 80% mục tiêu học tập tuần này.</p>
             </div>
-            <div class="banner-streak">
-                <i class="fa-solid fa-fire streak-icon"></i>
-                <div>
-                    <h3 style="margin: 0; font-size: 1.2rem;">5 Ngày</h3>
-                    <p style="margin: 0; font-size: 0.8rem; opacity: 0.85;">Chuỗi học tập (Streak)</p>
-                </div>
+            <!-- # TÍNH NĂNG 4: Banner Streak & Nút Điểm Danh -->
+        <div class="banner-streak">
+            <i class="fa-solid fa-fire streak-icon"></i>
+            <div>
+                <h3 id="streakDaysCount" style="margin: 0; font-size: 1.2rem;">5 Ngày</h3>
+                <p style="margin: 0; font-size: 0.8rem; opacity: 0.85;">Chuỗi học tập (Streak)</p>
             </div>
+            <button id="btnDailyCheckin" class="btn btn-sm" style="background: #ffbd2e; color: #000; font-weight: bold; margin-left: 10px;" onclick="doDailyCheckin()">
+                <i class="fa-solid fa-calendar-check"></i> Điểm Danh (+30 XP)
+            </button>
+        </div>
         </div>
 
         <!-- Metric Cards -->
@@ -476,4 +480,5 @@
     </script>
     <script src="script.js"></script>
 </body>
+
 </html>

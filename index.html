@@ -496,6 +496,21 @@
                         </div>
                     </div>
                 </div>
+                <!-- # TÍNH NĂNG 5: Card Game Đấu Trường Quiz -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="tag tag-algo">1v1 BOT</span>
+                        <img src="https://picsum.photos/400/220?random=15" alt="Quiz Battle">
+                    </div>
+                    <div class="card-body">
+                        <h3>Đấu Trường Quiz 1v1</h3>
+                        <p>Thử thách đấu trí tốc độ với Bot lập trình để giành cúp và điểm XP!</p>
+                        <div class="card-footer">
+                            <span><i class="fa-solid fa-bolt"></i> Đấu Trí</span>
+                            <a href="javascript:void(0)" onclick="openQuizBattle()" class="btn-link">Thách Đấu <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1066,7 +1081,27 @@
         </div>
     </div>
 </div>
+<div id="toastContainer" class="toast-container"></div>
+<!-- # TÍNH NĂNG 5: MODAL ĐẤU TRƯỜNG QUIZ 1V1 -->
+<div class="modal" id="quizBattleModal">
+    <div class="modal-overlay" onclick="closeQuizBattle()"></div>
+    <div class="modal-content" style="max-width: 480px; width: 95%; padding: 25px; text-align: center; border-radius: 16px;">
+        <button class="modal-close" onclick="closeQuizBattle()"><i class="fa-solid fa-xmark"></i></button>
+        <h3 style="color: #0066ff;"><i class="fa-solid fa-swords"></i> Đấu Trường Quiz 1v1</h3>
+        <p style="font-size: 0.85rem; color: #64748b;">Trả lời đúng và nhanh hơn AI Bot để chiến thắng!</p>
 
+        <div style="display: flex; justify-content: space-between; margin: 15px 0; background: #f1f5f9; padding: 10px 15px; border-radius: 10px;">
+            <div><b>Bạn:</b> <span id="playerQuizScore" style="color:#22c55e;">0</span> đ</div>
+            <div><b>VS</b></div>
+            <div><b>AI Bot:</b> <span id="botQuizScore" style="color:#ef4444;">0</span> đ</div>
+        </div>
+
+        <div id="quizBattleBox">
+            <p id="battleQuestionText" style="font-weight: bold; margin-bottom: 15px;">Đang tải câu hỏi...</p>
+            <div id="battleOptionsGroup" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+    </div>
+</div>
 </body>
 </html> 
 

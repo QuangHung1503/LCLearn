@@ -1,3 +1,25 @@
+// =========================================================
+// # TÍNH NĂNG 1: HÀM TẠO TOAST NOTIFICATION DÙNG CHUNG
+// =========================================================
+function showToast(message, type = "info") {
+    const container = document.getElementById("toastContainer");
+    if (!container) return;
+
+    const toast = document.createElement("div");
+    toast.className = `toast-item ${type}`;
+
+    let icon = "fa-circle-info";
+    if (type === "success") icon = "fa-circle-check";
+    if (type === "error") icon = "fa-circle-xmark";
+    if (type === "warning") icon = "fa-triangle-exclamation";
+
+    toast.innerHTML = `<i class="fa-solid ${icon} style="font-size: 1.2rem;"></i> <span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3200);
+}
 // KHO DỮ LIỆU CÁC KHÓA HỌC 
 const coursesData = {
     "cpp": {
@@ -188,31 +210,56 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modalOverlay) modalOverlay.addEventListener("click", closeModal);
 
     if (loginForm) {
-    loginForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        
-        // Lấy tên người dùng nhập vào
-        const usernameInput = document.getElementById('loginUsername');
-        const username = (usernameInput && usernameInput.value.trim()) ? usernameInput.value.trim() : "Học viên";
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            
+            // Lấy tên người dùng nhập vào
+            const usernameInput = document.getElementById('loginUsername');
+            const username = (usernameInput && usernameInput.value.trim()) ? usernameInput.value.trim() : "Học viên";
 
-        // Lưu tên người dùng vào localStorage
-        localStorage.setItem("userLoggedIn", username);
+            // Lưu tên người dùng vào localStorage
+            localStorage.setItem("userLoggedIn", username);
 
-        // Cập nhật lại thanh Nav giao diện người dùng
-        checkUserLogin();
-        
-        // Đóng modal đăng nhập
-        closeModal();
-    });
-}
+            // --- KHỞI TẠO HOẶC TẢI DỮ LIỆU RIÊNG CHO TỪNG USER ---
+            if (!localStorage.getItem(`userXP_${username}`)) {
+                // Nếu user mới chưa có XP, khởi tạo mặc định 450 XP hoặc 0 tùy ý
+                localStorage.setItem(`userXP_${username}`, "450");
+            }
+            if (!localStorage.getItem(`userStreak_${username}`)) {
+                localStorage.setItem(`userStreak_${username}`, "5");
+            }
+
+            // Đồng bộ sang biến chung nếu cần thiết cho các component khác đọc nhanh
+            localStorage.setItem("userXP", localStorage.getItem(`userXP_${username}`));
+            localStorage.setItem("userStreak", localStorage.getItem(`userStreak_${username}`));
+
+            // Cập nhật lại thanh Nav giao diện người dùng
+            checkUserLogin();
+            
+            // Đóng modal đăng nhập
+            closeModal();
+        });
+    }
 
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const nameInput = document.getElementById("regName");
-            const name = nameInput ? nameInput.value : "Thành viên";
+            const name = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Thành viên";
             
             localStorage.setItem("userLoggedIn", name);
+
+            // Khởi tạo dữ liệu riêng cho tài khoản đăng ký mới
+            if (!localStorage.getItem(`userXP_${name}`)) {
+                localStorage.setItem(`userXP_${name}`, "450");
+            }
+            if (!localStorage.getItem(`userStreak_${name}`)) {
+                localStorage.setItem(`userStreak_${name}`, "1");
+            }
+
+            localStorage.setItem("userXP", localStorage.getItem(`userXP_${name}`));
+            localStorage.setItem("userStreak", localStorage.getItem(`userStreak_${name}`));
+
             checkUserLogin();
             closeModal();
             alert("Đăng ký tài khoản thành công! Chào mừng " + name);
@@ -1736,6 +1783,7 @@ function runPracticeCode() {
     }, 800);
 }
 
+// # TÍNH NĂNG 2: Nộp bài & lưu tiến trình vào LocalStorage
 function submitPracticeCode() {
     const consoleBox = document.getElementById('ideConsoleOutput');
     consoleBox.innerHTML = `<p class="text-muted">> Đang chấm bài qua các Testcase...</p>`;
@@ -1745,6 +1793,144 @@ function submitPracticeCode() {
             <p class="console-success">> [ACCEPTED] 5/5 Testcases Passed! 🎉</p>
             <p class="console-success">> Bạn nhận được +${currentPracticeXP} XP!</p>
         `;
-        alert(`Chúc mừng! Bạn đã giải thành công bài tập và nhận được +${currentPracticeXP} XP!`);
+
+        // 1. Lưu danh sách bài đã giải vào LocalStorage
+        let solvedProblems = JSON.parse(localStorage.getItem("solvedProblems")) || [];
+        const currentTitle = document.getElementById('ideTitle').innerText;
+        if (!solvedProblems.includes(currentTitle)) {
+            solvedProblems.push(currentTitle);
+            localStorage.setItem("solvedProblems", JSON.stringify(solvedProblems));
+        }
+
+        // 2. Cộng XP người dùng
+        let totalXP = parseInt(localStorage.getItem("userXP") || "450");
+        totalXP += currentPracticeXP;
+        localStorage.setItem("userXP", totalXP);
+
+        // 3. Cập nhật giao diện bài tập
+        updatePracticeListUI();
+
+        // 4. Thông báo Toast thay cho alert
+        showToast(`Chúc mừng! Bạn nhận thêm +${currentPracticeXP} XP!`, "success");
     }, 1200);
+}
+
+// # TÍNH NĂNG 2: Hàm cập nhật giao diện tích xanh cho bài đã giải
+function updatePracticeListUI() {
+    const solvedProblems = JSON.parse(localStorage.getItem("solvedProblems")) || [];
+    const cards = document.querySelectorAll('.practice-item-card');
+
+    cards.forEach(card => {
+        const titleEl = card.querySelector('.p-title');
+        const statusEl = card.querySelector('.p-status');
+        if (titleEl && statusEl) {
+            const title = titleEl.innerText.trim();
+            if (solvedProblems.includes(title)) {
+                statusEl.className = "p-status completed";
+                statusEl.setAttribute("title", "Đã hoàn thành");
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            }
+        }
+    });
+}
+
+// Tự động load lại trạng thái bài tập khi tải trang
+document.addEventListener("DOMContentLoaded", () => {
+    updatePracticeListUI();
+});
+// # TÍNH NĂNG 4: Logic Điểm danh Daily Check-in
+function doDailyCheckin() {
+    const today = new Date().toDateString();
+    const lastCheckin = localStorage.getItem("lastCheckinDate");
+
+    if (lastCheckin === today) {
+        showToast("Hôm nay bạn đã điểm danh rồi! Hãy quay lại vào ngày mai nhé.", "warning");
+        return;
+    }
+
+    // Cập nhật streak
+    let streak = parseInt(localStorage.getItem("userStreak") || "5");
+    streak += 1;
+    localStorage.setItem("userStreak", streak);
+    localStorage.setItem("lastCheckinDate", today);
+
+    // Cộng điểm XP
+    let xp = parseInt(localStorage.getItem("userXP") || "450");
+    xp += 30;
+    localStorage.setItem("userXP", xp);
+
+    // Cập nhật giao diện
+    document.getElementById("streakDaysCount").innerText = `${streak} Ngày`;
+    document.getElementById("dashUserXP").innerText = `${xp} XP`;
+    
+    const btn = document.getElementById("btnDailyCheckin");
+    btn.disabled = true;
+    btn.style.opacity = "0.6";
+    btn.innerText = "Đã Điểm Danh";
+
+    showToast("Điểm danh thành công! Bạn nhận +30 XP!", "success");
+}
+// =========================================================
+// # TÍNH NĂNG 5: LOGIC ĐẤU TRƯỜNG QUIZ 1V1
+// =========================================================
+let playerBattleScore = 0;
+let botBattleScore = 0;
+let currentBattleQ = 0;
+
+function openQuizBattle() {
+    document.getElementById('quizBattleModal').classList.add('open');
+    playerBattleScore = 0;
+    botBattleScore = 0;
+    currentBattleQ = 0;
+    document.getElementById('playerQuizScore').innerText = '0';
+    document.getElementById('botQuizScore').innerText = '0';
+    loadBattleQuestion();
+}
+
+function closeQuizBattle() {
+    document.getElementById('quizBattleModal').classList.remove('open');
+}
+
+function loadBattleQuestion() {
+    if (currentBattleQ >= CODE_QUESTIONS.length) {
+        let msg = playerBattleScore > botBattleScore 
+            ? "Bạn đã CHẮN THẮNG Bot! +50 XP!" 
+            : "Bot đã thắng trận này. Hãy thử lại nhé!";
+        
+        if (playerBattleScore > botBattleScore) {
+            let xp = parseInt(localStorage.getItem("userXP") || "450") + 50;
+            localStorage.setItem("userXP", xp);
+        }
+
+        showToast(msg, playerBattleScore > botBattleScore ? "success" : "error");
+        closeQuizBattle();
+        return;
+    }
+
+    const q = CODE_QUESTIONS[currentBattleQ];
+    document.getElementById('battleQuestionText').innerText = `Câu ${currentBattleQ + 1}: ${q.q}`;
+    const optsBox = document.getElementById('battleOptionsGroup');
+    optsBox.innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline btn-sm';
+        btn.style.justify = 'flex-start';
+        btn.innerText = opt;
+        btn.onclick = () => submitBattleAns(idx === q.answer);
+        optsBox.appendChild(btn);
+    });
+}
+
+function submitBattleAns(isCorrect) {
+    if (isCorrect) playerBattleScore += 10;
+    
+    // Bot ngẫu nhiên đúng 60%
+    if (Math.random() < 0.6) botBattleScore += 10;
+
+    document.getElementById('playerQuizScore').innerText = playerBattleScore;
+    document.getElementById('botQuizScore').innerText = botBattleScore;
+
+    currentBattleQ++;
+    loadBattleQuestion();
 }
