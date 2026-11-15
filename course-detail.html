@@ -48,12 +48,14 @@
         <div class="main-content">
             <!-- 1. Trình phát Video -->
             <div class="video-wrapper">
-                <iframe 
-                    id="mainVideo"
-                    src="" 
-                    title="Video bài giảng" 
-                    allowfullscreen>
-                </iframe>
+                <iframe id="mainVideo" src="" title="Video bài giảng" allowfullscreen></iframe>
+            </div>
+            <!-- HOÀN THÀNH TIẾN ĐỘ -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0;">
+                <span style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-circle-info"></i> Hoàn thành xem video để nhận XP</span>
+                <button class="btn btn-primary btn-sm" onclick="completeCurrentLesson()">
+                    <i class="fa-solid fa-check"></i> Đã hoàn thành bài học (+30 XP)
+                </button>
             </div>
 
             <!-- Header bài học -->
