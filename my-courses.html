@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa Học Của Tôi - LCLearn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-code logo-icon"></i><span class="logo-text">LC<span>Learn</span></span></a>
+            <a href="dashboard.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0;">
+        <h2>📚 Khóa học bạn đã tham gia</h2>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Tiếp tục hành trình chinh phục tri thức của bạn.</p>
+        
+        <div class="courses-grid" id="myCoursesGrid">
+            <!-- Render danh sách khóa học đang học -->
+            <div class="course-card">
+                <div class="card-thumb"><span class="tag tag-cpp">C++</span><img src="https://picsum.photos/400/220?random=1" alt="C++"></div>
+                <div class="card-body">
+                    <h3>Lập trình C++ Cơ Bản Cho Người Mới Bắt Đầu</h3>
+                    <p>Tiến độ hoàn thành: 40%</p>
+                    <div class="level-progress-bar" style="width: 100%; margin-bottom: 15px;"><div class="progress-fill" style="width: 40%;"></div></div>
+                    <a href="course-detail.html?id=cpp" class="btn btn-primary btn-sm btn-block">Tiếp tục học</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
