@@ -1783,35 +1783,63 @@ function runPracticeCode() {
     }, 800);
 }
 
-// # TÍNH NĂNG 2: Nộp bài & lưu tiến trình vào LocalStorage
+// =========================================================
+// # TÍNH NĂNG 2 & 4: Nộp bài, chống cộng XP nhiều lần & Lưu lịch sử
+// =========================================================
 function submitPracticeCode() {
     const consoleBox = document.getElementById('ideConsoleOutput');
+    const currentTitle = document.getElementById('ideTitle').innerText;
+    
+    // Kiểm tra xem bài này đã được giải trước đó chưa
+    let solvedProblems = JSON.parse(localStorage.getItem("solvedProblems")) || [];
+    const isAlreadySolved = solvedProblems.includes(currentTitle);
+
     consoleBox.innerHTML = `<p class="text-muted">> Đang chấm bài qua các Testcase...</p>`;
     
     setTimeout(() => {
         consoleBox.innerHTML = `
             <p class="console-success">> [ACCEPTED] 5/5 Testcases Passed! 🎉</p>
-            <p class="console-success">> Bạn nhận được +${currentPracticeXP} XP!</p>
+            <p class="console-success">> ${isAlreadySolved ? "Bạn đã giải bài này trước đó (Không cộng lại XP)." : `Bạn nhận được +${currentPracticeXP} XP!`}</p>
         `;
 
-        // 1. Lưu danh sách bài đã giải vào LocalStorage
-        let solvedProblems = JSON.parse(localStorage.getItem("solvedProblems")) || [];
-        const currentTitle = document.getElementById('ideTitle').innerText;
-        if (!solvedProblems.includes(currentTitle)) {
+        // Lấy tên user hiện tại để lưu dữ liệu riêng biệt
+        const savedUser = localStorage.getItem("userLoggedIn") || "Học viên";
+        let xpKey = `userXP_${savedUser}`;
+
+        if (!isAlreadySolved) {
+            // 1. Lưu danh sách bài đã giải vào LocalStorage
             solvedProblems.push(currentTitle);
             localStorage.setItem("solvedProblems", JSON.stringify(solvedProblems));
+
+            // 2. Cộng XP người dùng (cập nhật theo key riêng của user và key chung)
+            let totalXP = parseInt(localStorage.getItem(xpKey) || localStorage.getItem("userXP") || "450");
+            totalXP += currentPracticeXP;
+            localStorage.setItem(xpKey, totalXP);
+            localStorage.setItem("userXP", totalXP);
+
+            // 3. Cập nhật giao diện bài tập
+            updatePracticeListUI();
+
+            // 4. Thông báo Toast thành công
+            showToast(`Chúc mừng! Bạn nhận thêm +${currentPracticeXP} XP!`, "success");
+        } else {
+            showToast("Bài tập này bạn đã hoàn thành từ trước rồi!", "info");
         }
 
-        // 2. Cộng XP người dùng
-        let totalXP = parseInt(localStorage.getItem("userXP") || "450");
-        totalXP += currentPracticeXP;
-        localStorage.setItem("userXP", totalXP);
+        // 5. Thêm lịch sử nộp bài (Giai đoạn 2)
+        let submissionHistory = JSON.parse(localStorage.getItem("submissionHistory")) || [];
+        submissionHistory.unshift({
+            title: currentTitle,
+            time: new Date().toLocaleTimeString() + " - " + new Date().toLocaleDateString(),
+            status: isAlreadySolved ? "Accepted (Đã giải trước đó)" : `Accepted (+${currentPracticeXP} XP)`
+        });
+        
+        // Giữ tối đa 10 lịch sử nộp bài gần nhất
+        if (submissionHistory.length > 10) {
+            submissionHistory.pop();
+        }
+        localStorage.setItem("submissionHistory", JSON.stringify(submissionHistory));
 
-        // 3. Cập nhật giao diện bài tập
-        updatePracticeListUI();
-
-        // 4. Thông báo Toast thay cho alert
-        showToast(`Chúc mừng! Bạn nhận thêm +${currentPracticeXP} XP!`, "success");
     }, 1200);
 }
 
@@ -1933,4 +1961,20 @@ function submitBattleAns(isCorrect) {
 
     currentBattleQ++;
     loadBattleQuestion();
+}
+
+function completeCurrentLesson() {
+    const savedUser = localStorage.getItem("userLoggedIn");
+    if (!savedUser) {
+        alert("Vui lòng đăng nhập để lưu tiến độ!");
+        return;
+    }
+    let xpKey = `userXP_${savedUser}`;
+    let currentXP = parseInt(localStorage.getItem(xpKey) || localStorage.getItem("userXP") || "450");
+    currentXP += 30;
+    
+    localStorage.setItem(xpKey, currentXP);
+    localStorage.setItem("userXP", currentXP);
+    
+    showToast("Tuyệt vời! Đã cộng +30 XP vào tài khoản của bạn.", "success");
 }
